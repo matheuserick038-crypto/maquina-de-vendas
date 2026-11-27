@@ -83,10 +83,26 @@ entregáveis). Mostre o que vai criar antes de cada escrita e espere o sim.
 4. **Cupom** (se pedido).
 5. **Área de membros:** curso com módulos na ordem do método (Fase 1, Fase 2,
    Fase 3, Bônus). Aulas e PDFs: o MCP cria a estrutura; **upload de arquivo e
-   vídeo é no painel** (Ticto e, em geral, as outras). Faça uma lista do que o
-   usuário precisa subir em cada módulo.
+   vídeo é no painel** (Ticto e, em geral, as outras).
 6. **Capa e imagens do produto:** use as imagens da etapa 4 (ou uma capa do
-   produto). Upload é pelo painel: diga o arquivo e onde subir.
+   produto). Upload também é pelo painel.
+
+### O que só dá pelo painel: você faz pelo agent-desktop
+
+Upload de capa, imagem do order bump, PDFs e vídeos de aula, e (na Hotmart)
+criar produto e checkout: abra o painel da plataforma numa janela própria do
+Chrome do usuário (`abrir_no_chrome` de `chatgpt_imagem.py`) e opere com o
+agent-desktop (`find` → `click`/`set-value` → conferir), como no ChatGPT.
+
+- O usuário precisa estar logado no painel. Se cair na tela de login, ele entra.
+- **Escolher arquivo** abre a janela do Windows "Abrir": ela é outra janela
+  (`agent-desktop list-windows`), com um campo "Nome do arquivo" onde você faz
+  `set-value` com o caminho completo e clica em "Abrir". Se o campo não aceitar
+  sem `--headed`, peça ao usuário para liberar o modo com mouse e teclado
+  (`--headed`) só para esse passo.
+- Antes de cada coisa que muda a conta (salvar produto, publicar oferta, enviar
+  arquivo para a área de membros), diga o que vai fazer e espere o sim.
+- Feche a janela do painel ao terminar.
 
 Teste de compra é do usuário. Você não compra, não paga e não preenche cartão.
 

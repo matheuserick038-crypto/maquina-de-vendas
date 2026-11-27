@@ -35,11 +35,11 @@ e pular o que já tem.
 
 | Etapa | O que você faz | O que o Claude faz | O que sai |
 |---|---|---|---|
-| **0. Preparação** | responde se tem conta no Pixabay e ElevenLabs | confere Python, ffmpeg, Node e Vercel; cria a pasta da oferta; busca a chave do Pixabay no seu navegador (você faz o login) | ferramentas prontas, pasta da oferta |
+| **0. Preparação** | responde se tem conta no Pixabay e ElevenLabs | confere Python, ffmpeg, Node, Vercel e agent-desktop; cria a pasta da oferta; lê a chave do Pixabay no seu Chrome e grava sem mostrar (o login é seu) | ferramentas prontas, pasta da oferta |
 | **1. Mineração** | escolhe mercado e nicho | lê a Biblioteca de Anúncios da Meta com buscas de infoproduto, descarta quem vende por WhatsApp/Direct (sem X1), conta anúncios ativos e dias no ar de cada oferta, lê preço, parcela, bônus e garantia na página de cada uma | ranking das ofertas que parecem escaladas, com link direto e preço completo |
 | **2. Oferta e avatar** | escolhe o que modelar e a estratégia de preço | compara as melhores ofertas, sugere preço (o do mercado, um de entrada, ou testar os dois), monta o avatar, a promessa e o "por que nada funcionou antes" | o produto, o preço, o público e a promessa, por escrito |
 | **3. Página de vendas** | escolhe uma entre 2–3 direções visuais | lê o produto e o público, propõe direções visuais próprias, escolhe os blocos de conversão que servem àquele produto, escreve, testa no celular e publica num endereço novo | página no ar, sem rastreamento, com o preço certo |
-| **4. Imagens** | já estar logado no ChatGPT | gera as fotos da página no ChatGPT do seu navegador, copia cada uma (sem baixar nada) e coloca otimizada no site | fotos leves com a cara da página |
+| **4. Imagens** | já estar logado no ChatGPT | abre o ChatGPT no seu Chrome pelo agent-desktop, escreve cada pedido, espera a imagem, clica em "Copiar imagem" e salva otimizada no site (nada vai para Downloads) | fotos leves com a cara da página |
 | **5. Criativos** | escolhe modo, quantidade, legenda e voz | escreve roteiros a partir da oferta e da mineração, narra com voz natural, busca b-roll no Pixabay e monta os vídeos | vídeos 9:16 prontos + planilha para nomear os anúncios |
 | **6. Plataforma** | escolhe Ticto, Cakto ou Hotmart e autoriza a conexão | cria produto, oferta, checkout, cupom e área de membros onde a plataforma permite, e diz o que só dá pelo painel | produto vendável e o link do checkout na página |
 | **7. Lançamento** | passa o ID do pixel quando quiser | instala pixel e UTM, confere tudo e propõe a primeira campanha | checklist final; você sobe a campanha |
@@ -88,6 +88,7 @@ Os GIFs mostram os 6 primeiros segundos, sem som. Os vídeos têm de 25 a 30 s.
 ## Segurança das suas contas
 
 - Senha e código de verificação, **só você digita**. O Claude abre a tela e espera.
+- O Claude opera o seu Chrome em **janelas próprias** que ele abre e fecha; ele nunca fecha o Chrome inteiro nem mexe nas suas abas.
 - Criar conta, gerar chave, conectar plataforma e publicar página: **sempre com o
   seu sim**, uma ação por vez.
 - Chaves de API ficam em `~/.config/editar-criativo/.env`, nunca no chat.
@@ -118,8 +119,14 @@ Você vai precisar de:
 - **Python 3.10+** e **ffmpeg** — para os vídeos (`winget install Gyan.FFmpeg`);
 - **Node** e a **[Vercel CLI](https://vercel.com/docs/cli)** — para publicar a
   página (`npm i -g vercel`);
-- a extensão **Claude in Chrome** — para o Claude usar o ChatGPT, o Pixabay e o
-  painel da plataforma no seu navegador, onde você já está logado;
+- o **[agent-desktop](https://github.com/vercel-labs/agent-desktop)** (Vercel
+  Labs) — é com ele que o Claude usa o ChatGPT, o Pixabay e o painel da
+  plataforma no **seu** Chrome, onde você já está logado. Sem extensão de
+  navegador: ele opera o Chrome pela acessibilidade do sistema, numa janela
+  própria, sem tomar o seu mouse. Instale com
+  `npm install -g agent-desktop --allow-scripts=agent-desktop`;
+- o **app do Claude para desktop** — o navegador que vem nele lê a Biblioteca
+  de Anúncios e testa a página;
 - uma conta grátis no **[Pixabay](https://pixabay.com/api/docs/)** (a skill pega a chave com você).
 
 Depois é só pedir no Claude Code: *"máquina de vendas para um produto de
@@ -132,7 +139,7 @@ SKILL.md                    o mapa: etapas, cards de perguntas, regras e seguran
 etapas/00..07-*.md          passo a passo de cada etapa (lido só quando chega nela)
 referencias/                blocos de conversão e direção de arte por produto
 mineracao/                  scripts que leem a Biblioteca de Anúncios + guia de buscas
-scripts/                    copiar imagens do ChatGPT, otimizar e conferir
+scripts/                    gerar imagens no ChatGPT e pegar a chave do Pixabay pelo agent-desktop, otimizar imagens
 criativos/                  kit de vídeo (Python + ffmpeg) e o GUIA de uso
 exemplos/                   os três criativos acima, o banner e os créditos
 ```

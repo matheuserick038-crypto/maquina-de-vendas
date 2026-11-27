@@ -1,18 +1,14 @@
-"""Prepara as imagens geradas no ChatGPT para a pagina de vendas.
+"""Otimiza imagens para a pagina de vendas (JPG leve, largura fixa).
 
-Tres jeitos de achar a imagem:
+O caminho normal das imagens do ChatGPT e o chatgpt_imagem.py, que ja salva
+otimizado. Este script serve para o resto:
 
-  0. Da area de transferencia (o jeito recomendado: nada vai para Downloads).
-     Depois de copiar a imagem com copiar-imagem-chatgpt.js:
-       python preparar_imagens.py <destino> --area-de-transferencia cena
-
-  1. Pastas/arquivos PNG ou JPG que voce indicar:
-       python preparar_imagens.py <destino> a.png b.png --nomes cena,fase-1
-
-  2. Direto da pasta Downloads, pelo tamanho em bytes que o
-     baixar-imagens-chatgpt.js devolveu (funciona mesmo quando o Chrome deixou
-     o download como .tmp esperando confirmacao):
-       python preparar_imagens.py <destino> --downloads 2043625:cena 2408540:fase-1
+  - imagens do proprio usuario (fotos do produto, capa, prints):
+      python preparar_imagens.py <destino> a.png b.png --nomes capa,foto
+  - uma imagem que esteja na area de transferencia:
+      python preparar_imagens.py <destino> --area-de-transferencia <nome>
+  - arquivos na pasta Downloads, achados pelo tamanho em bytes:
+      python preparar_imagens.py <destino> --downloads 2043625:cena
 
 Saida: <destino>/<nome>.jpg com LARGURA px (padrao 1200), qualidade 80,
 progressivo, e uma folha de contato na pasta temporaria do sistema (o caminho
@@ -66,7 +62,7 @@ def main() -> None:
         from PIL import ImageGrab
         copiada = ImageGrab.grabclipboard()
         if not isinstance(copiada, Image.Image):
-            sys.exit("A area de transferencia nao tem imagem. Rode o copiar-imagem-chatgpt.js de novo.")
+            sys.exit("A area de transferencia nao tem imagem.")
         temp = Path(tempfile.gettempdir()) / f"maquina-{a.area_de_transferencia}.png"
         copiada.save(temp)
         itens.append((temp, a.area_de_transferencia))

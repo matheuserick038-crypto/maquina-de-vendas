@@ -6,7 +6,7 @@ oferta e não travar no meio do caminho por falta de uma ferramenta.
 ## 1. Checar ferramentas (um comando só)
 
 ```powershell
-python --version; ffmpeg -version | Select-Object -First 1; node --version; npm --version; vercel --version; gh --version | Select-Object -First 1; python -c "import edge_tts, PIL; print('edge-tts e Pillow ok')"
+python --version; ffmpeg -version | Select-Object -First 1; node --version; npm --version; vercel --version; agent-desktop version; gh --version | Select-Object -First 1; python -c "import edge_tts, PIL; print('edge-tts e Pillow ok')"
 ```
 
 | Ferramenta | Para quê | Se faltar |
@@ -16,6 +16,7 @@ python --version; ffmpeg -version | Select-Object -First 1; node --version; npm 
 | edge-tts, Pillow | voz grátis, imagens | `python -m pip install edge-tts pillow` |
 | Node + npm | página de vendas com build | `winget install OpenJS.NodeJS.LTS` |
 | Vercel CLI | publicar a página | `npm i -g vercel` e `vercel login` (o usuário faz o login) |
+| agent-desktop | operar o Chrome do usuário (ChatGPT, Pixabay, painel da plataforma) sem extensão | `npm install -g agent-desktop --allow-scripts=agent-desktop`, depois `agent-desktop status` |
 | gh | só se for versionar no GitHub | opcional |
 
 Instalar programa muda o computador do usuário: liste o que falta e pergunte
@@ -40,20 +41,23 @@ Cria `~/Documents/Ofertas/<Nome>/` com as pastas do kit (`01_prontos`,
 Veja se já existe: `python -c "import sys; sys.path.insert(0, r'<KIT>'); from comum import config; print('ok' if config('PIXABAY_API_KEY') else 'falta')"`.
 
 Se faltar, ofereça buscar a chave no Chrome do usuário (card: "Pego a chave do
-Pixabay pelo seu navegador?" — Sim, abra o Pixabay (Recomendado) / Eu mesmo colo
-a chave / Pular, uso só meus vídeos). Com o sim:
+Pixabay no seu Chrome?" — Sim, pegue (Recomendado) / Eu mesmo colo a chave /
+Pular, uso só meus vídeos). Com o sim:
 
-1. Carregue as ferramentas do Chrome e abra `https://pixabay.com/api/docs/`.
-2. **Se não estiver logado:** a página mostra "Log in" / "Join". Diga ao usuário
-   que ele precisa entrar ou criar a conta (é grátis) **ele mesmo**, na aba que
-   você abriu. Criar conta é uma ação dele: você não preenche e-mail, senha nem
-   código. Espere ele avisar que entrou.
-3. Logado, a seção "Parameters" da documentação mostra a chave da conta no
-   campo `key` ("Your API key: ..."). Leia com `find`/`get_page_text`.
-4. Grave direto no arquivo, sem mostrar no chat nem passar em comando:
-   use a ferramenta Write/Edit em `~/.config/editar-criativo/.env`, linha
-   `PIXABAY_API_KEY=<valor>`, preservando as outras linhas do arquivo.
-5. Teste: `python "$KIT/buscar_midias.py" "<pasta_oferta>" "stretching" --qtd 1 --listar`.
+```powershell
+python "SKILL/scripts/chave_pixabay.py"
+```
+
+O script abre `pixabay.com/api/docs/` numa janela própria do Chrome, lê a chave
+pelo agent-desktop e grava `PIXABAY_API_KEY` em `~/.config/editar-criativo/.env`
+sem mostrar o valor (só os 4 últimos caracteres).
+
+- **"O Chrome não está logado no Pixabay":** diga ao usuário para entrar (ou
+  criar a conta grátis) na janela que abriu. Criar conta e fazer login são com
+  ele: você não preenche e-mail, senha nem código. Quando ele avisar, rode o
+  script de novo.
+- Depois, feche a janela do Pixabay que você abriu.
+- Teste: `python "$KIT/buscar_midias.py" "<pasta_oferta>" "stretching" --qtd 1 --listar`.
 
 Pexels é opcional (`PEXELS_API_KEY`). Em nov/2026 o Pexels pausou chaves novas;
 o kit funciona só com o Pixabay.

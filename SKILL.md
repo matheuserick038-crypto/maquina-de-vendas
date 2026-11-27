@@ -139,16 +139,47 @@ e se quer o plano de campanha.
 - **Preço numa fonte só.** Todo número de dinheiro da página sai de um único
   lugar (um `pricing.ts` ou um bloco no topo do HTML), e o checkout é a verdade.
 
-## Navegadores
+## Como você opera os sites (sem extensão de navegador)
 
-- **Navegador do app** (`mcp__Claude_Browser__*`): sites públicos — Biblioteca de
-  Anúncios, páginas de concorrentes, a página publicada, o servidor local.
-- **Chrome do usuário** (`mcp__claude-in-chrome__*`): sites onde ele já está
-  logado — ChatGPT para as imagens, Pixabay para a chave, painel da plataforma.
-  Carregue as ferramentas do Chrome de uma vez com `ToolSearch`.
-- Se o usuário pedir o `agent-browser` (CLI headless) para entrar numa conta:
-  ele abre um navegador vazio, sem os logins dele. Explique numa linha e use o
-  Chrome do usuário.
+Quem instalou a skill não precisa ligar extensão nenhuma. Você faz tudo com duas
+ferramentas:
+
+- **agent-desktop** (CLI da Vercel Labs, `npm install -g agent-desktop
+  --allow-scripts=agent-desktop`): opera o **Chrome do usuário**, onde ele já
+  está logado, pela árvore de acessibilidade do sistema — sem mover o mouse e
+  sem tomar o teclado dele. É assim que você usa o **ChatGPT** (imagens), o
+  **Pixabay** (chave da API) e o **painel da plataforma** de pagamento. Os
+  scripts `SKILL/scripts/chatgpt_imagem.py` e `chave_pixabay.py` já fazem o
+  ciclo completo; para o resto, use os comandos direto (seção abaixo).
+- **Navegador do app do Claude** (`mcp__Claude_Browser__*`, vem pronto no app
+  para desktop): sites públicos que precisam de leitura com JavaScript —
+  Biblioteca de Anúncios, páginas de concorrentes, a página publicada, o
+  servidor local.
+
+Na primeira vez numa sessão, rode `agent-desktop status` e leia uma vez
+`agent-desktop skills get desktop` e `agent-desktop skills get platform`.
+
+### agent-desktop no Chrome, na prática
+
+- **Abra o site numa janela própria** do Chrome (`chrome --new-window <url>`;
+  a função `abrir_no_chrome` de `chatgpt_imagem.py` faz isso e devolve o id da
+  janela). O agent-desktop só enxerga a **aba ativa** de cada janela, e o
+  usuário pode estar usando o Chrome ao mesmo tempo; numa janela só sua, ninguém
+  troca a aba no meio do trabalho.
+- Ciclo: `find --window-id <id> --name "<rótulo>" --role <papel>` (ou
+  `snapshot --window-id <id> -i --compact`) → `click` / `set-value` no ref →
+  ler de novo para conferir. Refs valem só para aquele snapshot.
+- Escrever em campo: `set-value` (funciona sem tomar o teclado). `type`,
+  `right-click`, `double-click` e atalhos precisam de `--headed`, que move o
+  mouse e o teclado de verdade: só use se o usuário estiver de acordo.
+- Esperar algo aparecer: `snapshot ... --wait-for "button:<rótulo>"
+  --wait-timeout <ms>` (por exemplo, o botão "Copiar imagem" do ChatGPT).
+- No PowerShell, ponha o ref entre aspas simples (`'@s8f3k2p9:e8'`).
+- Janela minimizada não pode ser lida: `agent-desktop restore` antes.
+- Feche as janelas que você abriu (botão "Fechar" da janela, por `find` +
+  `click`). Nunca use `close-app` no Chrome: fecha todas as janelas do usuário.
+- `agent-browser` (outro CLI, headless) abre um navegador vazio, sem os logins
+  do usuário: não serve para ChatGPT, Pixabay ou painel.
 
 ## Segurança das contas
 
