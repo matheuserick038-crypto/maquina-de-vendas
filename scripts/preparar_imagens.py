@@ -1,6 +1,10 @@
 """Prepara as imagens geradas no ChatGPT para a pagina de vendas.
 
-Dois jeitos de achar os arquivos:
+Tres jeitos de achar a imagem:
+
+  0. Da area de transferencia (o jeito recomendado: nada vai para Downloads).
+     Depois de copiar a imagem com copiar-imagem-chatgpt.js:
+       python preparar_imagens.py <destino> --area-de-transferencia cena
 
   1. Pastas/arquivos PNG ou JPG que voce indicar:
        python preparar_imagens.py <destino> a.png b.png --nomes cena,fase-1
@@ -49,6 +53,7 @@ def main() -> None:
     ap.add_argument("arquivos", nargs="*")
     ap.add_argument("--nomes", help="nomes de saida, separados por virgula, na ordem dos arquivos")
     ap.add_argument("--downloads", nargs="*", metavar="BYTES:NOME")
+    ap.add_argument("--area-de-transferencia", metavar="NOME", help="salva a imagem copiada com esse nome")
     ap.add_argument("--largura", type=int, default=1200)
     ap.add_argument("--qualidade", type=int, default=80)
     a = ap.parse_args()
@@ -57,6 +62,14 @@ def main() -> None:
     destino.mkdir(parents=True, exist_ok=True)
 
     itens: list[tuple[Path, str]] = []
+    if a.area_de_transferencia:
+        from PIL import ImageGrab
+        copiada = ImageGrab.grabclipboard()
+        if not isinstance(copiada, Image.Image):
+            sys.exit("A area de transferencia nao tem imagem. Rode o copiar-imagem-chatgpt.js de novo.")
+        temp = Path(tempfile.gettempdir()) / f"maquina-{a.area_de_transferencia}.png"
+        copiada.save(temp)
+        itens.append((temp, a.area_de_transferencia))
     if a.downloads:
         itens += achar_nos_downloads(a.downloads)
     nomes = a.nomes.split(",") if a.nomes else []

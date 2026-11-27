@@ -1,0 +1,77 @@
+{
+  "modo": "novos",
+  "legenda": "variar",
+  "narracao": {"motor": "edge", "voz": "pt-BR-ThalitaMultilingualNeural", "velocidade": "+4%"},
+  "criativos": [
+    {
+      "id": "e01",
+      "angulo": "curiosidade",
+      "layout": "cheia",
+      "legenda": "palavra_amarela",
+      "encaixe": "desfoque",
+      "ritmo": 2.0,
+      "hook": "Esse pão não foi sovado nem um minuto.",
+      "gancho_tela": "Zero sova. Sério.",
+      "body": "Olha só… você mistura farinha, água, sal e fermento numa tigela, tampa e esquece. Sem bater massa, sem batedeira. No outro dia, ela cresceu sozinha. É só modelar e levar pro forno. Sai assim: casquinha crocante e miolo macio. São trinta receitas nesse passo a passo. Tá por dezenove e noventa, e o link tá aqui embaixo.",
+      "cta_tela": "Link aqui embaixo",
+      "midias_gancho": ["02_brutos/pixabay_video_343946.mp4"],
+      "midias": [
+        "02_brutos/pixabay_video_140931.mp4",
+        "02_brutos/pixabay_video_140934.mp4",
+        "02_brutos/pixabay_video_141842.mp4",
+        "02_brutos/pixabay_video_43653.mp4",
+        "02_brutos/pixabay_video_382091.mp4",
+        "02_brutos/pixabay_video_63066.mp4",
+        "02_brutos/pixabay_video_343946.mp4",
+        "02_brutos/pixabay_video_8247.mp4",
+        "02_brutos/pixabay_video_209418.mp4"
+      ],
+      "faixa_fixa": {"texto": "Pão Caseiro sem Sova\n30 receitas · R$ 19,90", "cor": "#F59E0B", "cor_texto": "#111111", "desde": "fim_hook", "y": 0.07, "tamanho": 60, "caixa_alta": false}
+    },
+    {
+      "id": "e02",
+      "angulo": "lista de erros",
+      "layout": "cheia",
+      "legenda": "caixa_roxa",
+      "encaixe": "desfoque",
+      "voz": "pt-BR-AntonioNeural",
+      "ritmo": 2.0,
+      "hook": "Se o seu pão sai duro, é um desses três erros.",
+      "gancho_tela": "3 erros que endurecem o pão",
+      "body": "Primeiro: água quente demais. Ela mata o fermento antes da massa crescer. Segundo: farinha demais. Massa grudenta é que deixa o pão macio, então para de jogar farinha. Terceiro: forno frio. Pão gosta de forno bem quente desde o começo. No guia Pão Caseiro sem Sova tem a temperatura certa de cada receita. O link tá aqui embaixo.",
+      "cta_tela": "Link aqui embaixo",
+      "midias_gancho": ["02_brutos/pixabay_video_14239.mp4"],
+      "midias": ["02_brutos/pixabay_video_343946.mp4", "02_brutos/pixabay_video_63066.mp4"],
+      "textos": [
+        {"texto": "Erro 1: água quente", "desde": "palavra:primeiro", "y": 0.26, "midias": ["02_brutos/pixabay_video_140933.mp4", "02_brutos/pixabay_video_140934.mp4"]},
+        {"texto": "Erro 2: farinha demais", "desde": "palavra:segundo", "y": 0.26, "midias": ["02_brutos/pixabay_video_140931.mp4", "02_brutos/pixabay_video_141840.mp4"]},
+        {"texto": "Erro 3: forno frio", "desde": "palavra:terceiro", "y": 0.26, "ate": "palavra:guia", "midias": ["02_brutos/pixabay_video_382091.mp4", "02_brutos/pixabay_video_209418.mp4"]}
+      ]
+    },
+    {
+      "id": "e03",
+      "angulo": "objeção",
+      "layout": "cheia",
+      "legenda": "palavra_amarela",
+      "encaixe": "desfoque",
+      "voz": "pt-BR-FranciscaNeural",
+      "ritmo": 2.0,
+      "gancho_estilo": "pergunta",
+      "hook": "Dá pra fazer pão bom sem batedeira e sem sovar?",
+      "gancho_tela": "Dá pra fazer pão bom sem batedeira e sem sovar?",
+      "body": "Dá, e é mais fácil do que parece. O segredo é o tempo. Você mistura tudo, deixa a massa descansando na geladeira, e ela faz o trabalho da sova sozinha. No outro dia, é só modelar e assar. No guia Pão Caseiro sem Sova são trinta receitas assim, com foto de cada etapa. Dezenove e noventa, pagamento único. O link tá aqui embaixo.",
+      "cta_tela": "Link aqui embaixo",
+      "midias_gancho": ["02_brutos/pixabay_video_357161.mp4"],
+      "midias": [
+        "02_brutos/pixabay_video_140934.mp4",
+        "02_brutos/pixabay_video_141842.mp4",
+        "02_brutos/pixabay_video_43653.mp4",
+        "02_brutos/pixabay_video_343946.mp4",
+        "02_brutos/pixabay_video_382091.mp4",
+        "02_brutos/pixabay_video_209418.mp4",
+        "02_brutos/pixabay_video_8247.mp4",
+        "02_brutos/pixabay_video_142121.mp4"
+      ]
+    }
+  ]
+}

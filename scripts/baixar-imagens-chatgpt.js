@@ -5,8 +5,9 @@
 // que ja baixou (window.__baixadas) para nao repetir.
 //
 // Nome do arquivo: o numero vem do pedido do usuario logo antes da imagem
-// ("Imagem 3 (...)" -> img-03.png). Por isso cada pedido deve comecar com
-// "Imagem N". Sem esse rotulo, usa a ordem em que as imagens aparecem.
+// ("Imagem 3 (...)" -> img-03.png). Por isso cada pedido deve conter
+// "Imagem N (" (com o parentese do formato). Sem esse rotulo, usa a ordem.
+// Prefixo opcional: window.__prefixoImagens = "pagina" antes de colar.
 //
 // O Chrome pode pedir para confirmar cada download (ou "varios downloads").
 // Os bytes ja ficam em ~/Downloads como .tmp com o tamanho final; o script
@@ -17,18 +18,18 @@ window.__baixadas = window.__baixadas || {};
 const PREFIXO = (window.__prefixoImagens || "img");
 
 function rotuloAntes(img) {
-  // Sobe ate o turno da conversa e procura, nos turnos anteriores, o ultimo
-  // pedido do usuario com "Imagem N".
-  const turnos = [...document.querySelectorAll('article, [data-testid^="conversation-turn"]')];
-  const meu = turnos.findIndex(t => t.contains(img));
-  for (let i = meu; i >= 0; i--) {
-    const t = turnos[i];
-    const doUsuario = t.querySelector('[data-message-author-role="user"]') || (t.getAttribute('data-turn') === 'user' ? t : null);
-    if (!doUsuario) continue;
-    const m = (doUsuario.innerText || "").match(/imagem\s*(\d{1,2})/i);
-    if (m) return Number(m[1]);
+  // Percorre o texto da pagina em ordem e guarda o ultimo "Imagem N (" que
+  // aparece ANTES da imagem. Nao depende da estrutura interna do ChatGPT, que
+  // muda com frequencia (testado em nov/2026, quando ja nao havia <article>
+  // nem data-message-author-role). Por isso todo pedido deve ter "Imagem N (".
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let achado = null, n;
+  while ((n = w.nextNode())) {
+    if (!(n.compareDocumentPosition(img) & Node.DOCUMENT_POSITION_FOLLOWING)) break;
+    const m = n.nodeValue.match(/\bimagem\s*(\d{1,2})\s*\(/i);
+    if (m) achado = Number(m[1]);
   }
-  return null;
+  return achado;
 }
 
 const imgs = [...document.querySelectorAll('img')]

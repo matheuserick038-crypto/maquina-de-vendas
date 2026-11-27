@@ -18,8 +18,7 @@ e-mail nem senha.
 ## 2. Pedir as imagens
 
 Uma conversa nova. **Um pedido por mensagem**, cada um começando com
-"Imagem N", porque o script de download usa esse número para dar nome ao
-arquivo. A primeira mensagem define o estilo para todas, e **o estilo vem da
+"Imagem N (formato)", porque os scripts usam esse número para achar a imagem. A primeira mensagem define o estilo para todas, e **o estilo vem da
 direção de arte escolhida na etapa 3** (estilo de foto, paleta, cenário,
 idade e perfil das pessoas). Não reaproveite o estilo de outra oferta.
 
@@ -59,39 +58,42 @@ Dicas que funcionam:
 - O ChatGPT às vezes abre um aviso por cima do campo de mensagem; feche antes de
   clicar no campo.
 
-## 3. Baixar
+## 3. Trazer as imagens: copiar, não baixar
 
-Cole `SKILL/scripts/baixar-imagens-chatgpt.js` na `javascript_tool` da aba da
-conversa. Ele baixa as imagens **visíveis** e devolve nome, bytes e tamanho de
-cada uma. O ChatGPT tira do DOM as mensagens longe da tela, então:
+**Copie cada imagem para a área de transferência** e salve direto no projeto.
+Assim nada vai para a pasta Downloads, não abre janela de download e não ocupa
+espaço à toa. Para cada imagem N:
 
-1. Rode com a conversa no fim (pega as últimas).
-2. Role para cima (`computer` `scroll` up, 10 ticks, algumas vezes) e rode de
-   novo. O script lembra o que já baixou.
-3. Repita até ter todas as N.
+1. Na `javascript_tool` da aba do ChatGPT: `window.__imagemN = N`, depois cole
+   `SKILL/scripts/copiar-imagem-chatgpt.js`. Ele acha a imagem do pedido
+   "Imagem N (" e copia como PNG.
+2. No shell, a partir da sua pasta:
+   ```powershell
+   python "SKILL/scripts/preparar_imagens.py" "<pasta-da-pagina>/img" --area-de-transferencia <nome>
+   ```
+   Grava `<nome>.jpg` de 1200 px (~100–160 KB; `--largura` muda) e a folha de
+   contato na pasta temporária.
 
+O ChatGPT tira da página as mensagens longe da tela. Se o script disser que não
+achou a imagem, role a conversa até ela (`computer` `scroll`) e rode de novo.
 Não faça laço de rolagem dentro do script: a aba congela e a chamada estoura o
-tempo.
+tempo. Se a cópia der erro de permissão, deixe a aba do ChatGPT em primeiro
+plano e tente de novo.
 
-Downloads são uma ação que o usuário precisa ter pedido. O pedido "crie as
-imagens e coloque no site" cobre baixar estas imagens; avise que o Chrome pode
-abrir janelas de confirmação de download e que ele pode cancelá-las depois que
-você copiar os arquivos.
+Depois de todas, **leia a folha de contato com o Read** e confira se cada nome
+caiu na foto certa.
 
-## 4. Copiar para o projeto e otimizar
+**Plano B (download):** `SKILL/scripts/baixar-imagens-chatgpt.js` baixa as
+imagens visíveis para `~/Downloads` e devolve os bytes de cada uma;
+`preparar_imagens.py <destino> --downloads <bytes>:<nome> ...` pega de lá
+(até os `.tmp` de download esperando confirmação). O Chrome pode bloquear ou
+pedir confirmação de vários downloads; por isso a cópia vem primeiro.
 
-Os arquivos vão para `~/Downloads`, às vezes como `.tmp` (download esperando
-confirmação), já com todos os bytes. Use os bytes que o script devolveu:
+## 4. No projeto
 
-```powershell
-python "SKILL/scripts/preparar_imagens.py" "<pasta-da-pagina>/img" --downloads 2043625:cena 2408540:fase-1 2441017:fase-2 2284283:fase-3 2412268:resultado 2367895:acesso
-```
-
-Rode o Python a partir da sua pasta (não de dentro de Downloads). Ele grava JPG
-de 1200 px (~100–160 KB) e uma folha de contato na pasta temporária. **Leia a
-folha com o Read** e confira se cada nome caiu na foto certa antes de seguir.
-
-Em projeto React, o destino é `src/assets/` e as imagens entram por `import`.
+Em HTML puro, as imagens ficam numa pasta `img/` ao lado da página; em projeto
+React, em `src/assets/` e entram por `import`. Use `alt` descritivo e
+`loading="lazy"` (menos a do topo).
 
 ## 5. Fechar
 
