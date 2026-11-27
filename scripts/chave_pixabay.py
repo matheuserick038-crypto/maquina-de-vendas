@@ -1,6 +1,6 @@
 """Pega a chave da API do Pixabay no Chrome do usuario e grava no .env do kit.
 
-Abre pixabay.com/api/docs/ numa janela propria do Chrome (onde o usuario ja
+Abre pixabay.com/api/docs/ numa aba do Chrome que ja esta aberto (onde o usuario ja
 esta logado), le a pagina pelo agent-desktop e grava PIXABAY_API_KEY em
 ~/.config/editar-criativo/.env. A chave nunca aparece na saida: so os 4 ultimos
 caracteres, para conferencia.

@@ -88,7 +88,7 @@ Os GIFs mostram os 6 primeiros segundos, sem som. Os vídeos têm de 25 a 30 s.
 ## Segurança das suas contas
 
 - Senha e código de verificação, **só você digita**. O Claude abre a tela e espera.
-- O Claude opera o seu Chrome em **janelas próprias** que ele abre e fecha; ele nunca fecha o Chrome inteiro nem mexe nas suas abas.
+- O Claude opera o seu Chrome numa **aba** do navegador que já está aberto (nunca abre outra janela ou sessão) e, no ChatGPT, usa **uma conversa só** por oferta, com pausas entre os pedidos, para não parecer robô. Ele nunca fecha o Chrome inteiro.
 - Criar conta, gerar chave, conectar plataforma e publicar página: **sempre com o
   seu sim**, uma ação por vez.
 - Chaves de API ficam em `~/.config/editar-criativo/.env`, nunca no chat.
@@ -122,8 +122,7 @@ Você vai precisar de:
 - o **[agent-desktop](https://github.com/vercel-labs/agent-desktop)** (Vercel
   Labs) — é com ele que o Claude usa o ChatGPT, o Pixabay e o painel da
   plataforma no **seu** Chrome, onde você já está logado. Sem extensão de
-  navegador: ele opera o Chrome pela acessibilidade do sistema, numa janela
-  própria, sem tomar o seu mouse. Instale com
+  navegador: ele opera o Chrome pela acessibilidade do sistema, sem tomar o seu mouse na maior parte do tempo. Instale com
   `npm install -g agent-desktop --allow-scripts=agent-desktop`;
 - o **app do Claude para desktop** — o navegador que vem nele lê a Biblioteca
   de Anúncios e testa a página;

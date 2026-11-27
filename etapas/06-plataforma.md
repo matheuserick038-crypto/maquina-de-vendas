@@ -90,7 +90,7 @@ entregáveis). Mostre o que vai criar antes de cada escrita e espere o sim.
 ### O que só dá pelo painel: você faz pelo agent-desktop
 
 Upload de capa, imagem do order bump, PDFs e vídeos de aula, e (na Hotmart)
-criar produto e checkout: abra o painel da plataforma numa janela própria do
+criar produto e checkout: abra o painel da plataforma numa aba (não janela nova) do
 Chrome do usuário (`abrir_no_chrome` de `chatgpt_imagem.py`) e opere com o
 agent-desktop (`find` → `click`/`set-value` → conferir), como no ChatGPT.
 

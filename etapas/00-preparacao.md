@@ -48,15 +48,15 @@ Pular, uso só meus vídeos). Com o sim:
 python "SKILL/scripts/chave_pixabay.py"
 ```
 
-O script abre `pixabay.com/api/docs/` numa janela própria do Chrome, lê a chave
+O script abre `pixabay.com/api/docs/` numa aba do Chrome que já está aberto, lê a chave
 pelo agent-desktop e grava `PIXABAY_API_KEY` em `~/.config/editar-criativo/.env`
 sem mostrar o valor (só os 4 últimos caracteres).
 
 - **"O Chrome não está logado no Pixabay":** diga ao usuário para entrar (ou
-  criar a conta grátis) na janela que abriu. Criar conta e fazer login são com
+  criar a conta grátis) na aba que abriu. Criar conta e fazer login são com
   ele: você não preenche e-mail, senha nem código. Quando ele avisar, rode o
   script de novo.
-- Depois, feche a janela do Pixabay que você abriu.
+- Depois, ele pode fechar a aba do Pixabay.
 - Teste: `python "$KIT/buscar_midias.py" "<pasta_oferta>" "stretching" --qtd 1 --listar`.
 
 Pexels é opcional (`PEXELS_API_KEY`). Em nov/2026 o Pexels pausou chaves novas;

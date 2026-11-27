@@ -56,6 +56,7 @@ e atualize ao fim de cada etapa:
   "mineracao": "caminho do relatório",
   "pagina": {"pasta": "", "url": "", "checkout_url": "", "direcao": "paleta, fontes e clima escolhidos"},
   "plataforma": {"nome": "", "produto_id": "", "checkout_url": ""},
+  "imagens": {"conversa": "link da conversa do ChatGPT desta oferta", "pasta": ""},
   "criativos": {"pasta": "01_prontos", "lotes": []},
   "pendencias": []
 }
@@ -161,11 +162,24 @@ Na primeira vez numa sessão, rode `agent-desktop status` e leia uma vez
 
 ### agent-desktop no Chrome, na prática
 
-- **Abra o site numa janela própria** do Chrome (`chrome --new-window <url>`;
-  a função `abrir_no_chrome` de `chatgpt_imagem.py` faz isso e devolve o id da
-  janela). O agent-desktop só enxerga a **aba ativa** de cada janela, e o
-  usuário pode estar usando o Chrome ao mesmo tempo; numa janela só sua, ninguém
-  troca a aba no meio do trabalho.
+**Regra do usuário — não parecer robô.** O ChatGPT percebe automação quando o
+padrão é de máquina. Por isso:
+- **Nunca abra outra janela nem outra sessão do navegador.** No máximo **uma
+  aba nova** no Chrome que já está aberto, e só quando o site ainda não estiver
+  aberto. Evite até isso: se a aba já existe, use a que existe.
+- **No ChatGPT, uma conversa só por oferta.** Todas as imagens saem da mesma
+  conversa. Não crie conversa nova a cada imagem, não fique trocando de chat.
+  Guarde o link da conversa em `maquina.json` (`imagens.conversa`) para voltar
+  a ela depois.
+- **Ritmo de gente:** pausa de alguns segundos entre um pedido e outro, e pare
+  no primeiro erro em vez de insistir.
+- **Sem rodada de teste no ChatGPT.** Cada pedido é para valer; não gere imagem
+  só para conferir se a automação funciona.
+
+O resto, na prática:
+- A função `abrir_no_chrome` de `chatgpt_imagem.py` abre a aba e devolve o id
+  da janela. O agent-desktop só enxerga a **aba ativa** de cada janela: se o
+  usuário trocar de aba no meio, o script avisa; peça para ele voltar à aba.
 - Ciclo: `find --window-id <id> --name "<rótulo>" --role <papel>` (ou
   `snapshot --window-id <id> -i --compact`) → `click` / `set-value` no ref →
   ler de novo para conferir. Refs valem só para aquele snapshot.
@@ -176,8 +190,8 @@ Na primeira vez numa sessão, rode `agent-desktop status` e leia uma vez
   --wait-timeout <ms>` (por exemplo, o botão "Copiar imagem" do ChatGPT).
 - No PowerShell, ponha o ref entre aspas simples (`'@s8f3k2p9:e8'`).
 - Janela minimizada não pode ser lida: `agent-desktop restore` antes.
-- Feche as janelas que você abriu (botão "Fechar" da janela, por `find` +
-  `click`). Nunca use `close-app` no Chrome: fecha todas as janelas do usuário.
+- Não feche a aba da conversa do ChatGPT enquanto a oferta estiver em
+  andamento. Nunca use `close-app` no Chrome: fecha todas as janelas do usuário.
 - `agent-browser` (outro CLI, headless) abre um navegador vazio, sem os logins
   do usuário: não serve para ChatGPT, Pixabay ou painel.
 
