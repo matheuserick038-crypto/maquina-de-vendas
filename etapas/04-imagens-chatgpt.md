@@ -19,30 +19,36 @@ e-mail nem senha.
 
 Uma conversa nova. **Um pedido por mensagem**, cada um começando com
 "Imagem N", porque o script de download usa esse número para dar nome ao
-arquivo. A primeira mensagem define o estilo para todas:
+arquivo. A primeira mensagem define o estilo para todas, e **o estilo vem da
+direção de arte escolhida na etapa 3** (estilo de foto, paleta, cenário,
+idade e perfil das pessoas). Não reaproveite o estilo de outra oferta.
 
 ```
 Vou te pedir N imagens para uma página de vendas de <produto> para <público>.
-Todas no mesmo estilo: fotografia realista, editorial, luz natural suave,
-<cenário: casa brasileira de classe média>, pessoas comuns (não atletas, não
-modelos), paleta neutra com detalhes em <cor da marca>, SEM nenhum texto, letra,
-logo ou marca d'água. Gere uma imagem por vez.
-Imagem 1 (horizontal 16:9): <cena da dor do dia a dia>.
+Todas no mesmo estilo: <estilo de foto da direção: ex. fotografia realista,
+editorial, luz natural suave | ilustração plana | close de produto em estúdio>,
+<cenário da direção>, <perfil das pessoas: idade, aparência comum, sem cara de
+modelo>, paleta <cores da direção>, SEM nenhum texto, letra, logo ou marca
+d'água. Gere uma imagem por vez.
+Imagem 1 (<formato>): <primeira cena do roteiro da página>.
 ```
 
 E depois, uma por mensagem:
 `Imagem 2 (horizontal 4:3), mesmo estilo, mesma pessoa e mesma sala: <fase 1>. Sem texto.`
 
-Conjunto padrão para a página (6):
+A lista de imagens sai do roteiro da página (etapa 3): uma imagem para cada
+bloco que leva foto, no formato que o layout pede. Exemplo de um roteiro de
+página de exercícios (outra oferta terá outra lista):
 
 | N | Arquivo | Cena |
 |---|---|---|
-| 1 | `cena` | o avatar no contexto da dor (home office, carro, fim do dia) |
-| 2 | `fase-1` | primeira fase do método, movimento leve |
-| 3 | `fase-2` | segunda fase |
-| 4 | `fase-3` | terceira fase, mais força/confiança |
-| 5 | `resultado` | a conquista do dia a dia (brincar com o filho, sair de casa leve) |
-| 6 | `acesso` | a pessoa usando o produto no celular/sofá, animada para começar |
+| 1 | `cena` | o avatar no contexto do problema |
+| 2–4 | `fase-1..3` | uma por etapa do método |
+| 5 | `resultado` | a conquista do dia a dia |
+| 6 | `acesso` | a pessoa usando o produto no celular |
+
+Numa página de receitas seriam fotos dos pratos; numa de finanças, cenas de
+rotina e mockups; numa infantil, talvez ilustração. Siga o produto.
 
 Dicas que funcionam:
 - "Mesma pessoa e mesma sala" em todos os pedidos dá unidade à página.

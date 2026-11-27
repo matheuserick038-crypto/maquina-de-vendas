@@ -1,82 +1,109 @@
 # Etapa 3 — Página de vendas
 
-Objetivo: página no ar, rápida no 4G, com a estrutura das ofertas que escalam,
-o preço numa fonte só e **sem rastreamento** (pixel e UTM entram na etapa 7).
+Objetivo: uma página **feita para este produto**, que converte, abre rápido no
+4G, tem o preço numa fonte só e nasce **sem rastreamento** (pixel e UTM entram
+na etapa 7).
 
-## 1. Base (card)
+Não existe modelo de página para copiar. Existem duas bases, e as duas são
+princípios, não visual:
+- `SKILL/referencias/blocos-de-conversao.md` — as perguntas que a página
+  responde, as formas possíveis de cada bloco e a ordem por nível de consciência.
+- `SKILL/referencias/direcao-de-arte.md` — como ler o produto e criar uma
+  direção visual própria para ele.
 
-- **Projeto que o usuário já tem** (Recomendado se existir): faça uma cópia
-  separada para não mexer na página que está no ar. Em repositório git, use
-  `git worktree add ../<projeto>-v2 -b <nome-do-branch>`. Tire o rastreamento
-  da cópia (procure `fbq`, `pixel`, `utmify`, `gtag`, `capi`, `clarity`) e
-  remova os arquivos que só serviam a ele.
-- **Modelo da skill:** `SKILL/modelos/pagina/index.html`. HTML e CSS puros, sem
-  build, com as seções todas, tema escuro com seções claras alternadas e preço
-  no topo do arquivo. Copie para `<oferta>/pagina/` e preencha.
+Leia os dois antes de começar.
 
-## 2. Estrutura (modelada das ofertas que escalam)
+## 1. Card da etapa
 
-Na ordem. Cada bloco responde a uma pergunta que o visitante faz:
+1. **Base técnica:** Projeto que o usuário já tem (cópia separada) / Página nova
+   do zero.
+2. **Direção visual:** 2 ou 3 direções criadas para este produto (seção 3),
+   com `preview` em cada opção.
+3. **Publicar onde:** Vercel, num endereço novo (Recomendado) / Só local por enquanto.
 
-1. **Faixa do topo:** "Oferta especial · de R$ X por R$ Y".
-2. **Hero:** headline (resultado + público + tempo + "em casa"), subtítulo com o
-   que é o produto, 3 selos curtos (ex.: "120+ aulas em vídeo", "15 a 30 min por
-   dia"), botão, linha de garantias. Imagem do produto ao lado.
-3. **A cena do dia a dia** (com foto): 4–5 frases que o avatar reconhece em 2 s,
-   e a lista "E você já tentou…" com as falsas soluções.
-4. **Os motivos** ("Isso acontece por 4 motivos"): o mecanismo. Fecha com "É por
-   isso que você precisa de um passo a passo".
-5. **O método:** as fases, uma foto por fase.
-6. **Conquistas** (com foto): o que muda no dia a dia + botão.
-7. **Bônus:** cartões com valor riscado e "grátis", total dos bônus.
-8. **Para quem é:** 6 perfis em contexto de vida, nunca doenças.
-9. **Depoimentos:** só reais. Sem depoimento real, pule o bloco.
-10. **Oferta / recapitulação:** cada item com o valor riscado, total, "de R$ X por
-    apenas", parcela em destaque, à vista embaixo, % de desconto, botão,
-    "acesso vitalício · compra segura · garantia".
-11. **Como funciona o acesso** (com foto): pagar → receber no WhatsApp/e-mail → dar play.
-12. **Garantia:** selo, 7 dias, 3 pontos que tiram o risco.
-13. **Fechamento:** "Me responda com sinceridade:" + a pergunta do futuro + botão.
-14. **Perguntas frequentes:** as objeções do avatar (equipamento, tempo por dia,
-    idade/lesão, como recebe, e se não gostar).
-15. **Rodapé:** aviso de que não substitui acompanhamento profissional (saúde) e
-    que resultados variam.
+Pergunte 1 e 3 juntas; a 2 vem depois da leitura do produto (seção 2), num
+card próprio.
 
-Botão fixo no rodapé do celular depois do hero, que some na seção da oferta.
+## 2. Ler o produto e montar o roteiro da página
 
-## 3. Regras
+Com o `maquina.json` (promessa, preço, avatar, entregáveis) e as fichas da
+mineração:
 
-- **Preço numa fonte só.** No modelo HTML, o bloco `PRECOS` no topo; em projeto
-  React, um `pricing.ts`. Total dos itens = soma, desconto = calculado.
-- **Checkout vazio é permitido**: enquanto o link não existe, os botões levam
-  para a seção da oferta (`#oferta`), nunca para lugar nenhum.
-- **Sem notificações falsas de compra** nem contador de "vagas" inventado.
-- **Fundos alternados:** escuro → claro → escuro. Seções com fotos que têm
-  degradê escuro por cima (cartões de fase, bônus) ficam no escuro; as de texto
-  e foto lado a lado ficam bem no claro. No claro, escureça o destaque (teal,
-  verde) para continuar legível e use texto branco nos botões.
-- **Imagens:** JPG de ~1200 px, `loading="lazy"` (menos a do hero), com `alt`.
-- **Compliance de saúde** em todo texto (ver `SKILL.md`).
+1. Responda as 6 perguntas de "Ler o produto" (`direcao-de-arte.md`, item 1).
+2. Defina o **nível de consciência** do público e escolha a ordem dos blocos
+   (`blocos-de-conversao.md`). Corte os blocos que não servem a este produto
+   (sem especialista real → sem bloco de autoridade; sem depoimento real → sem
+   prova; produto de R$ 10 → talvez sem bônus).
+3. Para cada bloco que fica, escolha **a forma** que combina com o produto
+   (fases com foto, linha do tempo, prints da área de membros, tabela de
+   planos...).
+4. Escreva o texto de cada bloco com as palavras do avatar.
 
-## 4. Testar antes de publicar
+Mostre ao usuário o roteiro em tabela curta (bloco → forma → ideia do texto)
+antes de construir. É mais barato mudar a estrutura aqui do que no código.
 
-1. Suba localmente. Projeto com build: `npm install` e `npm run dev`, aberto
-   pelo `preview_start` (crie `.claude/launch.json` com `npm --prefix <pasta> run
-   dev -- --port <porta> --strictPort`). Modelo HTML: `python -m http.server
-   <porta> -d <pasta>` na mesma ideia.
-2. Confira no navegador do app, em desktop e em `mobile`: sem rolagem lateral
-   (`document.documentElement.scrollWidth - innerWidth` = 0), nenhuma imagem
-   quebrada, botões numa linha só no celular, preço certo.
-3. Confirme que não há script de rastreamento:
+## 3. Direção de arte
+
+Monte 2 ou 3 direções diferentes de verdade (paleta com hex, fontes, clima,
+como fica o hero, claro/escuro) e pergunte no card. Recomende uma ligando ao
+público e à emoção da compra. Depois da escolha, escreva os tokens (cores com
+função, fontes, raio, sombra, estilo de foto) e use só eles no CSS.
+
+As imagens da etapa 4 seguem essa direção: o estilo de foto, a paleta e o
+cenário do prompt saem daqui.
+
+## 4. Construir
+
+- **Projeto que o usuário já tem:** cópia separada para não mexer na página que
+  está no ar (em git: `git worktree add ../<projeto>-v2 -b <branch>`). Tire o
+  rastreamento da cópia (procure `fbq`, `pixel`, `utmify`, `gtag`, `capi`,
+  `clarity`). Aproveite a técnica e os componentes; o visual segue a direção
+  escolhida, não o da página antiga, a menos que o usuário peça para manter.
+- **Página nova:** HTML + CSS (um arquivo, sem build) resolve a maioria das
+  páginas low ticket e é a mais rápida. Use framework só se o usuário já
+  trabalha com um ou a página pedir interação de verdade (quiz, calculadora).
+
+Em qualquer caso:
+- **Preço numa fonte só.** Um bloco de configuração no topo (ou um
+  `pricing.ts`) com à vista, âncora, parcelas, valor da parcela, link do
+  checkout e itens da recapitulação; o total e o desconto são calculados. O
+  resto da página lê dali. Exemplo mínimo:
+  ```js
+  const PRECOS = { aVista: 67, ancora: 147, parcelas: 12, valorParcela: 6.93,
+    checkout: "", itens: [["Produto", 97], ["Bônus 1", 25]] };
+  // total = soma dos itens; desconto = 1 - aVista/ancora; checkout vazio => botões vão para #oferta
+  ```
+- **Checkout vazio é permitido:** enquanto o link não existe, os botões levam
+  para a seção da oferta, nunca para lugar nenhum.
+- **Sem notificação falsa de compra**, sem contador de vagas inventado, sem
+  depoimento que não seja real.
+- **Fundos e contraste:** se alternar seções claras e escuras, as seções com
+  fotos que têm degradê escuro por cima ficam no escuro. No claro, escureça a
+  cor de destaque para continuar legível.
+- **Imagens:** ~1200 px, leves, `loading="lazy"` (menos a do hero), com `alt`.
+- **Compliance do nicho** em todo texto.
+
+## 5. Testar antes de publicar
+
+1. Suba localmente e abra no navegador do app (`preview_start`; crie
+   `.claude/launch.json` com o comando do servidor — `npm --prefix <pasta> run
+   dev -- --port <porta> --strictPort` para projeto com build, `python -m
+   http.server <porta> -d <pasta>` para HTML puro).
+2. Desktop e `mobile`: sem rolagem lateral
+   (`document.documentElement.scrollWidth - innerWidth` ≤ 0), nenhuma imagem
+   quebrada, botões numa linha só no celular, preço certo em todos os lugares.
+3. Sem script de rastreamento:
    `[...document.scripts].map(s=>s.src).filter(s=>s && !s.includes(location.host))`
-   deve voltar vazio (fora fontes).
-4. Projeto com build: `npm run build` e o lint precisam passar.
+   vazio (fora fontes).
+4. Projeto com build: `npm run build` e o lint passam.
+5. **Anti-repetição:** compare com a última página feita pela skill. Mesma
+   paleta, mesmas fontes e mesmo hero = refazer a direção.
 
-Mostre a página ao usuário (painel do navegador) e ajuste o que ele pedir.
+Mostre ao usuário no painel do navegador e ajuste o que ele pedir.
 
-## 5. Publicar (só com o sim do usuário)
+## 6. Publicar (só com o sim do usuário)
 
-Vercel, num **projeto novo** para não substituir a página que já está no ar:
+Vercel, num **projeto novo**, para não substituir uma página que já está no ar:
 
 ```powershell
 cd <pasta-da-pagina>
@@ -84,7 +111,7 @@ vercel link --yes --project <nome-do-projeto>
 vercel deploy --prod --yes
 ```
 
-Depois, abra o endereço publicado e repita as checagens do passo 4 lá. Grave a
-URL em `maquina.json` → `pagina.url`.
+Abra o endereço publicado e repita as checagens do passo 5 lá. Grave a URL e a
+direção escolhida em `maquina.json` (`pagina.url`, `pagina.direcao`).
 
 Não faça commit nem push sem o usuário pedir.

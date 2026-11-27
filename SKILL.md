@@ -15,7 +15,7 @@ escrever a página sem saber o preço, nem o criativo sem a promessa da página.
 | 0 | Preparação | ferramentas checadas, pasta da oferta criada | `etapas/00-preparacao.md` |
 | 1 | Mineração | ranking de ofertas escaladas, com preço, link e escala | `etapas/01-mineracao.md` |
 | 2 | Oferta e avatar | o que vender, por quanto, para quem, com que promessa | `etapas/02-oferta-e-avatar.md` |
-| 3 | Página de vendas | página no ar, sem rastreamento, com o preço certo | `etapas/03-pagina-de-vendas.md` |
+| 3 | Página de vendas | página com direção visual própria do produto, no ar, sem rastreamento | `etapas/03-pagina-de-vendas.md` |
 | 4 | Imagens | fotos da página geradas no ChatGPT e otimizadas | `etapas/04-imagens-chatgpt.md` |
 | 5 | Criativos | vídeos 9:16 prontos em `01_prontos` | `etapas/05-criativos.md` |
 | 6 | Plataforma | produto, oferta, checkout e área de membros criados | `etapas/06-plataforma.md` |
@@ -54,7 +54,7 @@ e atualize ao fim de cada etapa:
   "promessa": "",
   "avatar": "caminho do documento de avatar, se houver",
   "mineracao": "caminho do relatório",
-  "pagina": {"pasta": "", "url": "", "checkout_url": ""},
+  "pagina": {"pasta": "", "url": "", "checkout_url": "", "direcao": "paleta, fontes e clima escolhidos"},
   "plataforma": {"nome": "", "produto_id": "", "checkout_url": ""},
   "criativos": {"pasta": "01_prontos", "lotes": []},
   "pendencias": []
@@ -95,11 +95,14 @@ e onde salvar o relatório (cofre do Obsidian, se houver / pasta da oferta).
 opções), estratégia de preço (preço do mercado / preço de entrada mais baixo /
 testar os dois), e se já existe documento de avatar.
 
-**Etapa 3 — Página:** base (projeto que o usuário já tem / modelo da skill),
-e onde publicar (Vercel, endereço novo / só local por enquanto).
+**Etapa 3 — Página:** base técnica (projeto que o usuário já tem / página nova
+do zero) e onde publicar (Vercel, endereço novo / só local). Depois de ler o
+produto, um segundo card com **2 ou 3 direções visuais criadas para ele**
+(paleta, fontes, clima, hero), com `preview` em cada opção.
 
 **Etapa 4 — Imagens:** quantas (6 / 4 / 8) e o personagem (mesma pessoa em todas
-as fotos, recomendado / pessoas variadas).
+as fotos, recomendado / pessoas variadas). O estilo das fotos segue a direção
+visual escolhida na etapa 3.
 
 **Etapa 5 — Criativos:** as quatro perguntas do kit (modo, quantidade, legenda,
 narração), numa chamada só. Veja `etapas/05-criativos.md`.
@@ -127,6 +130,12 @@ e se quer o plano de campanha.
   só se o usuário tiver um real.
 - **Sem rastreamento até o usuário pedir.** Página nasce sem pixel, sem UTMify,
   sem API de Conversões. Entra na etapa 7, com os IDs do próprio usuário.
+- **Cada página tem a cara do produto.** Não existe página modelo para
+  preencher. O que se repete são os princípios de conversão
+  (`referencias/blocos-de-conversao.md`); o visual, a ordem e a forma dos
+  blocos saem do produto, do público e do mercado
+  (`referencias/direcao-de-arte.md`). Duas ofertas não podem sair com a mesma
+  página trocando só as palavras.
 - **Preço numa fonte só.** Todo número de dinheiro da página sai de um único
   lugar (um `pricing.ts` ou um bloco no topo do HTML), e o checkout é a verdade.
 

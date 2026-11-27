@@ -14,7 +14,7 @@ fazendo as perguntas em cards ao longo do caminho.
 | 0. Preparação | Checa Python, ffmpeg, Node, Vercel; cria a pasta da oferta; pega a chave do Pixabay pelo seu navegador (você faz o login) |
 | 1. Mineração | Lê a Biblioteca de Anúncios da Meta, descarta X1 (WhatsApp, Direct, bot), conta anúncios ativos e dias no ar por domínio, lê preço e valores de cada página |
 | 2. Oferta e avatar | Escolhe com você o que modelar, o preço (mercado, entrada ou teste A/B), o avatar, a promessa e o mecanismo |
-| 3. Página de vendas | Escreve a página com a estrutura das ofertas que escalam, preço numa fonte só, sem rastreamento; testa no celular e publica num projeto novo da Vercel |
+| 3. Página de vendas | Lê o produto, o público e o nível de consciência, propõe 2–3 direções visuais próprias para ele e monta a página com os blocos de conversão que servem àquele produto — sem página modelo, cada oferta sai com a sua cara. Preço numa fonte só, sem rastreamento, testada no celular e publicada num projeto novo da Vercel |
 | 4. Imagens | Gera as fotos da página no ChatGPT em que você está logado, baixa, otimiza e coloca no site |
 | 5. Criativos | Vídeos 9:16 em lote: roteiro a partir da oferta, voz natural (ElevenLabs, voz neural ou a sua), b-roll do Pixabay, legenda palavra a palavra, faixas, efeitos |
 | 6. Plataforma | Conecta o MCP da Ticto, Cakto ou Hotmart (você autoriza) e cria produto, oferta, checkout, cupom e área de membros onde a plataforma permite |
@@ -44,7 +44,7 @@ Depois é só pedir no Claude Code: *"máquina de vendas para um produto de
 SKILL.md                  o mapa: etapas, cards, regras e segurança
 etapas/00..07-*.md        passo a passo de cada etapa (lidos só quando chega nela)
 mineracao/                scripts da Biblioteca de Anúncios + guia de buscas
-modelos/pagina/index.html página de vendas pronta para preencher (HTML/CSS puro)
+referencias/              blocos de conversão (funções, formas, ordem) e direção de arte por produto
 scripts/                  baixar imagens do ChatGPT, otimizar e conferir
 criativos/                kit de vídeo (adaptado de editar-criativo) + GUIA.md
 ```
