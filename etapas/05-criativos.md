@@ -87,3 +87,20 @@ segundo plano, conferir 2–3 quadros com o Read, entregar `01_prontos` + o CSV.
 
 Grave em `maquina.json` → `criativos.lotes` o número do lote, a quantidade e os
 ângulos.
+
+### Conferir e entregar (aprendido na oferta Doce Calor, 14/12/2026)
+
+- **"N vídeos com variações totalmente diferentes"** = N roteiros com gancho, cena de
+  abertura, prova e voz diferentes, cada um com um ângulo do avatar. Não é o mesmo
+  corpo com o gancho trocado.
+- **Folha de quadros de cada vídeo antes de entregar** (≈17 quadros: gancho, cada
+  troca de cena, oferta, chamada). Os erros que apareceram só assim: logo rosa
+  sumindo sobre fundo rosa/vermelho na chamada final, texto que não cabe na largura,
+  clipe que fica preto. Na chamada, use fundo escuro ou escureça o meio (vinheta).
+- **Entrega abaixo de 30 MB por vídeo:** acima disso o arquivo não chega ao celular
+  do usuário (só aparece no app do computador). Exporte com
+  `libx264 -preset slow -crf 20 -maxrate 6M -bufsize 12M` + `loudnorm=I=-14:TP=-1.5:LRA=11`:
+  30–38 s ficam entre 13 e 20 MB, sem perda visível (o Meta recomprime tudo).
+- Meça o volume (`ebur128`): −14 LUFS ±0,5 e pico ≤ −1,3 dBFS. Diga ao usuário que
+  o áudio foi medido, não ouvido.
+- Mande cada vídeo assim que for aprovado, não o lote inteiro no fim.

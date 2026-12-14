@@ -230,6 +230,45 @@ def copiar_ultima(janela: str) -> None:
     raise Falha(f"nao consegui copiar: {r.get('error')}")
 
 
+def copiar_visivel(janela: str) -> bool:
+    """Clica (com --headed, pela posicao) no ULTIMO "Copiar imagem" visivel da conversa.
+
+    Dez/2026: o ChatGPT so grava na area de transferencia com gesto real do usuario
+    (o clique pela acessibilidade "funciona" mas nao copia) e so mantem na arvore as
+    mensagens perto da tela. Por isso: rola ate o fim, espera a rolagem assentar,
+    le as posicoes e clica no ultimo botao que esta dentro da janela."""
+    rolar = achar(janela, ["Rolar até o final", "Scroll to bottom"], "button")
+    if rolar:
+        ad("click", rolar)
+    time.sleep(3)
+    alto = next((w.get("bounds", {}).get("height", 1100) for w in janelas_chrome() if w["id"] == janela), 1100)
+
+    def ultimo_visivel() -> dict | None:
+        bs = [b for b in nos(ler(janela, posicoes=True), "button", COPIAR)
+              if (b.get("bounds") or {}).get("width") and 80 < b["bounds"]["y"] < alto - 60]
+        return bs[-1]["bounds"] if bs else None
+
+    # So clica com a pagina parada: se o botao mudou de lugar entre duas leituras, a conversa
+    # ainda esta rolando (resposta chegando) e o clique cairia em cima da foto, abrindo o editor.
+    b = ultimo_visivel()
+    time.sleep(1.2)
+    b2 = ultimo_visivel()
+    if not b or not b2 or abs(b["y"] - b2["y"]) > 2 or abs(b["x"] - b2["x"]) > 2:
+        return False
+    ad("clipboard-clear")
+    return bool(ad("mouse-click", "--headed", "--xy", f"{round(b['x'] + b['width'] / 2)},{round(b['y'] + b['height'] / 2)}").get("ok"))
+
+
+def assinatura_da_copia() -> str | None:
+    from PIL import Image, ImageGrab
+    for _ in range(8):
+        im = ImageGrab.grabclipboard()
+        if isinstance(im, Image.Image):
+            return hashlib.sha1(im.convert("RGB").tobytes()).hexdigest()
+        time.sleep(0.5)
+    return None
+
+
 def gerar(janela: str, pedido: str, destino: Path, nome: str, largura: int, espera: int) -> None:
     """Um pedido na MESMA conversa: escreve, envia, espera a imagem nova, copia e salva.
 
@@ -251,16 +290,23 @@ def gerar(janela: str, pedido: str, destino: Path, nome: str, largura: int, espe
     r = ad("click", enviar)
     if not r.get("ok"):
         raise Falha(f"nao consegui enviar: {r.get('error')}")
+    # A imagem nova e reconhecida pelo conteudo: copia o ultimo "Copiar imagem" visivel e compara
+    # com a ultima imagem salva. Enquanto for a antiga (ou nenhuma), a nova ainda nao ficou pronta.
+    ultima = Path(tempfile.gettempdir()) / "maquina-ultima-imagem.txt"
+    anterior = ultima.read_text(encoding="utf-8").strip() if ultima.exists() else ""
     limite = time.time() + espera
+    time.sleep(45)  # imagem nunca sai antes disso; evita cliques a toa
     while time.time() < limite:
-        time.sleep(4)
-        if len(nos(ler(janela), "button", COPIAR)) > antes:
-            break
+        if copiar_visivel(janela):
+            sig = assinatura_da_copia()
+            if sig and sig != anterior:
+                time.sleep(2)  # confirma que nao era uma previa: copia de novo e compara
+                if copiar_visivel(janela) and assinatura_da_copia() == sig:
+                    break
+        time.sleep(15)
     else:
         raise Falha(f"a imagem nao ficou pronta em {espera}s (recusa, confirmacao pedida ou limite da conta); "
                     f"leia a conversa antes de tentar de novo")
-    time.sleep(1.5)  # o botao aparece um instante antes de a imagem final estar disponivel
-    copiar_ultima(janela)
     salvar_area_de_transferencia(destino, nome, largura)
     print(f"   ({time.time() - t0:.0f}s)", flush=True)
 
@@ -306,7 +352,8 @@ def main() -> None:
             destino, nome = (a.pedido, a.destino) if not a.nome else (a.destino, a.nome)
             if not (destino and nome):
                 ap.error("--so-copiar <destino> <nome>")
-            copiar_ultima(janela_do_chatgpt())
+            if not copiar_visivel(janela_do_chatgpt()):
+                raise Falha("nao achei o botao Copiar imagem visivel na conversa")
             salvar_area_de_transferencia(Path(destino), nome, a.largura)
             return
 

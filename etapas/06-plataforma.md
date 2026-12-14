@@ -30,9 +30,12 @@ liberado e peça o sim antes. Quem conecta e autoriza é ele.
   membros** (e Pedidos/Relatórios se quiser acompanhar vendas).
 - **Faz pelo MCP:** criar produto (digital), criar oferta ("oferta de R$ 67 à
   vista"), criar checkout e configurar order bump, criar cupom, criar turma e
-  liberar módulos na área de membros.
-- **Só no painel:** enviar imagens e vídeos (capa do produto, imagem do order
-  bump, vídeo de aula), reembolso, saque, afiliados.
+  liberar módulos na área de membros. Desde dez/2026 também **sobe arquivos**:
+  `upload_product_media` (capa), `upload_member_media` (capas, PDF de aula),
+  `upload_checkout_media` (banner, imagem do bump). Veja "Order bump e arquivos
+  na Ticto" abaixo.
+- **Só no painel:** vídeo de aula (vai por URL do provedor), reembolso, saque,
+  afiliados.
 - **Cuidados:** valores em centavos; exclusões começam desmarcadas e pedem
   confirmação; conexão vence após 14 dias sem uso. Pode aparecer o aviso "Este
   aplicativo não foi verificado" — é esperado.
@@ -105,6 +108,50 @@ agent-desktop (`find` → `click`/`set-value` → conferir), como no ChatGPT.
 - Feche a janela do painel ao terminar.
 
 Teste de compra é do usuário. Você não compra, não paga e não preenche cartão.
+
+### Order bump e arquivos na Ticto (aprendido na oferta Doce Calor, 14/12/2026)
+
+- **A lista `bumps` vai inteira.** `get_checkout` → acrescente/edite → `update_checkout`
+  com `confirm: true` (depois do sim). Imagem já gravada volta com a URL de
+  `assets.ticto.cloud` que veio no `get_checkout`; imagem nova vai por `media_key`.
+- **`media_key` é de uso único.** Para pôr a mesma imagem nos checkouts Básico e
+  Completo, faça dois `upload_checkout_media` (kind `bump_image`).
+- **Cores do bump:** `border` é a cor da faixa do título; `title` é a cor do texto
+  **dentro dessa faixa**. Faixa escura pede `title: "#FFFFFF"`. Com as duas iguais
+  (ex.: `#C2365E` e `#C2365E`) o título some no celular — erro real que o usuário viu.
+- **Imagem do bump:** máximo 320 × 320 e a Ticto decide o tamanho na tela (pequeno).
+  Capa de livro com letra miúda não se lê. Faça uma imagem própria: foto recortada
+  de perto, nome do bump em 2 palavras grandes (≈ 46 px a 320 px), selo curto
+  ("40 receitas", "6 kits"). Renderize a 640 px e reduza para 320 (Chrome headless).
+- **Descrição do bump:** uma frase de até ~100 caracteres com o número e o ganho.
+  Parágrafo longo empurra o checkbox para baixo no celular.
+- **Arquivo acima de 700 KB** (PDF de aula, imagem) só sobe por URL pública:
+  1. melhor: o link de download que o Canva devolve no `export-design` (público,
+     vale ~1 dia, não publica nada novo);
+  2. senão, hospedar por minutos num projeto Vercel à parte e apagar depois
+     (`vercel project rm`) — isso publica o arquivo: **peça o sim antes**; o modo
+     automático bloqueia o deploy sem ele.
+  Até 700 KB dá por `base64`, mas custa muito texto: prefira URL.
+- **Anexo novo no CDN da Ticto pode dar 403 de fora** (`mozart-cdn.ticto.cloud`)
+  por um tempo, enquanto o antigo abre. Não é erro do upload: peça ao usuário para
+  abrir a aula logado na área de membros.
+
+### Imagem com link (PDF clicável para entregar no bump)
+
+Para um arquivo onde tocar na imagem abre uma ferramenta/página:
+1. Monte a arte (HTML → PNG no Chrome headless), suba no Canva
+   (`create-upload-url` + POST dos bytes) e crie o design com ela (`create-design`
+   com `references`). O Canva recria a arte com elementos editáveis: confira a
+   miniatura (ele duplicou uma seta e colou dois textos).
+2. Link no Canva só existe em **texto** (`format_text` → `link`). Ponha no botão
+   e no título, `commit`, e exporte em PDF: os links vêm junto.
+3. Para a **página inteira** ficar clicável, rode
+   `python SKILL/scripts/pdf_link.py entrada.pdf saida.pdf <url>`: acrescenta um
+   link do tamanho da página e comprime as imagens.
+   Não converta as imagens do Canva para RGB com o Pillow: elas têm a
+   transparência numa máscara separada (`/SMask`) e aparecem caixas pretas.
+   O script recomprime só a cor e mantém a máscara.
+4. Confira os links com `pymupdf` (`page.get_links()`) antes de subir.
 
 ## 4. Trazer o checkout para a página
 

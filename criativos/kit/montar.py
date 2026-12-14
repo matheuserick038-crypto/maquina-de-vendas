@@ -34,7 +34,7 @@ def _semente(*partes) -> int:
 
 # ---------------------------------------------------------------- trilha visual
 def _pedaco(src: Path, dur: float, w: int, h: int, destino: Path, rnd: random.Random,
-            encaixe: str = "corte") -> None:
+            encaixe: str = "corte", inicio_fixo: float | None = None) -> None:
     quadros = max(int(round(dur * FPS)), 1)
     if src.suffix.lower() in EXT_IMAGEM:
         zoom_in = rnd.random() < 0.6
@@ -45,7 +45,12 @@ def _pedaco(src: Path, dur: float, w: int, h: int, destino: Path, rnd: random.Ra
         return
     total = duracao(src)
     entrada = []
-    if total < dur + 0.1:
+    if inicio_fixo is not None:
+        # "video_do_inicio": animações feitas para tocar do começo (e continuar no corte seguinte)
+        inicio = inicio_fixo if inicio_fixo < total - 0.2 else 0.0
+        if total < inicio + dur + 0.1:
+            entrada = ["-stream_loop", "-1"]
+    elif total < dur + 0.1:
         entrada = ["-stream_loop", "-1"]
         inicio = 0.0
     else:
@@ -168,18 +173,26 @@ def _resolver_textos(itens: list[dict], palavras: list[dict], fim_h: float, dur:
 
 
 def trilha(midias: list[Path], cortes: list[float], dur_total: float, w: int, h: int,
-           pasta: Path, semente: int, embaralhar: bool = True, encaixe: str = "corte") -> Path:
+           pasta: Path, semente: int, embaralhar: bool = True, encaixe: str = "corte",
+           do_inicio: bool = False) -> Path:
     pasta.mkdir(parents=True, exist_ok=True)
     rnd = random.Random(semente)
     fila = list(midias)
     if embaralhar:
         rnd.shuffle(fila)
     pedacos = []
+    anterior, onde = None, 0.0
     for i, ini in enumerate(cortes):
         fim = cortes[i + 1] if i + 1 < len(cortes) else dur_total
         src = fila[i % len(fila)]
         destino = pasta / f"p{i:03d}.mp4"
-        _pedaco(src, fim - ini, w, h, destino, rnd, encaixe)
+        fixo = None
+        if do_inicio and src.suffix.lower() not in EXT_IMAGEM:
+            # o mesmo vídeo em cortes seguidos continua de onde parou; senão, começa do zero
+            fixo = onde if src == anterior else 0.0
+            onde = fixo + (fim - ini)
+        anterior = src
+        _pedaco(src, fim - ini, w, h, destino, rnd, encaixe, fixo)
         pedacos.append(destino)
     lista = pasta / "pedacos.txt"
     lista.write_text("".join(f"file '{p.as_posix()}'\n" for p in pedacos), encoding="utf-8")
@@ -257,7 +270,9 @@ def compor(oferta: Path, criativo: dict, estilo: str, narr: Path, meta: dict, sa
             seq, usados = [], {}
             for i, c in enumerate(cortes):
                 ini_secao = max(b for b in bordas if b <= c + 0.01)
-                dono = next((tx for tx in secoes if abs(tx["ini"] - ini_secao) < 0.75), None)
+                # o texto mais perto do início da seção (com seções curtas, o primeiro "perto" podia ser o vizinho)
+                perto = [tx for tx in secoes if abs(tx["ini"] - ini_secao) < 0.75]
+                dono = min(perto, key=lambda tx: abs(tx["ini"] - ini_secao)) if perto else None
                 if dono:
                     lst = [resolver(oferta, m) for m in dono["midias"]]
                     k = usados.get(id(dono), 0)
@@ -267,7 +282,8 @@ def compor(oferta: Path, criativo: dict, estilo: str, narr: Path, meta: dict, sa
                     seq.append(base_seq[i % len(base_seq)])
             midias, embaralhar = seq, False
         base = trilha(midias, cortes, dur, LARGURA, ALTURA, pasta / "cheia", _semente(cid, "cheia"),
-                      embaralhar=embaralhar, encaixe=criativo.get("encaixe", "corte"))
+                      embaralhar=embaralhar, encaixe=criativo.get("encaixe", "corte"),
+                      do_inicio=bool(criativo.get("video_do_inicio")))
         y_faixa = str(int(ALTURA * 0.14))
         y_leg = int(ALTURA * 0.66 - ALTURA_CANVAS_LEGENDA / 2)
 
@@ -301,7 +317,8 @@ def compor(oferta: Path, criativo: dict, estilo: str, narr: Path, meta: dict, sa
     fim_gancho = max(float(meta.get("fim_hook") or 0), 1.5)
     if gancho and criativo.get("gancho_tela") is not False:
         png = pasta / "gancho.png"
-        y_g = y_faixa
+        # "gancho_y" (fração da altura) tira a faixa de cima do rosto quando há apresentador(a) na tela
+        y_g = str(int(ALTURA * float(criativo["gancho_y"]))) if criativo.get("gancho_y") is not None else y_faixa
         if criativo.get("gancho_estilo") == "pergunta":
             # cartão branco de "pergunta frequente" no lugar da faixa vermelha
             render_cartao(gancho, png, titulo=criativo.get("gancho_titulo", "PERGUNTA FREQUENTE"))
