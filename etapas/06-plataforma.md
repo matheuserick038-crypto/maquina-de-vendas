@@ -132,6 +132,8 @@ Teste de compra é do usuário. Você não compra, não paga e não preenche car
      (`vercel project rm`) — isso publica o arquivo: **peça o sim antes**; o modo
      automático bloqueia o deploy sem ele.
   Até 700 KB dá por `base64`, mas custa muito texto: prefira URL.
+- **Pixel da Meta na Ticto só pelo painel** (dez/2026 o MCP não tem campo de pixel): produto → pixels →
+  Facebook, com o ID do pixel. O painel pede login; quem entra é o usuário.
 - **Anexo novo no CDN da Ticto pode dar 403 de fora** (`mozart-cdn.ticto.cloud`)
   por um tempo, enquanto o antigo abre. Não é erro do upload: peça ao usuário para
   abrir a aula logado na área de membros.

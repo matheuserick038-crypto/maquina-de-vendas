@@ -49,8 +49,21 @@ Uma sugestão simples, não uma ordem — orçamento e estrutura são decisão d
   venda aponta para página ou preço; CTR baixo com venda boa aponta para o gancho
   (nova rodada de criativos no modo Modelagem com ganchos novos).
 
-Não crie campanha, não mexa no Gerenciador e não gaste dinheiro: subir a
-campanha é com o usuário.
+Não crie campanha por conta própria e não gaste dinheiro: publicar é com o usuário.
+
+**Se o usuário pedir a campanha** (aprendido no Doce Calor, 15/12/2026), use o MCP da Meta:
+- Pergunte a página e o Instagram; procure com `ads_get_user_pages` e `ads_get_ig_accounts`. Instagram que
+  não aparece não está ligado à página/conta de anúncios: isso o usuário resolve no Gerenciador de Negócios.
+- Conta de anúncios: a das ofertas novas mais recentes (`ads_get_ad_entities` nas contas, por data). Pixel:
+  um por oferta (`ads_dataset_create`); confira os existentes com `ads_get_datasets` antes.
+- A campanha nasce em **rascunho** (modo draft do MCP): nada roda até `ads_activate_entity`, que só o usuário
+  autoriza. Orçamento nunca se inventa: pergunte o valor por dia.
+- Vídeos: `ads_create_upload_url` por arquivo, POST dos bytes (Python `urllib`, fora do sandbox), depois
+  `ads_finalize_upload`; o vídeo processa antes de virar criativo.
+- Anúncio que entrega no Instagram precisa do `instagram_user_id` no criativo, e criativo não muda depois:
+  só crie os anúncios quando o Instagram certo estiver ligado.
+- Na página: pixel com PageView, `InitiateCheckout` no clique do botão e as UTMs/`fbclid` da URL copiadas
+  para o link do checkout. Confira no navegador com `?utm_source=teste`.
 
 ## 5. Encerrar
 
