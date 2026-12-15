@@ -70,6 +70,14 @@ Não crie campanha por conta própria e não gaste dinheiro: publicar é com o u
   Pelo agent-desktop, chaves e alguns botões dessas janelas não respondem ou saem "ambíguos": deixe esses
   cliques para o usuário e faça o resto. Cuidado: `find --name "Adicionar"` também pega a estrela de
   favoritos do Chrome; procure o botão dentro de `window:<título da janela>`.
+- **Não tire o Instagram do portfólio dono para mudá-lo de portfólio ou de página.** Caso Doce Calor
+  (15/12/2026): o Instagram saiu do portfólio dono para entrar no da página certa. Daí em diante a Meta deu
+  só "Ocorreu um erro" pela página, pelo Gerenciador e pelo app do Instagram, e o Instagram perdeu o acesso
+  à conta de anúncios. Para os anúncios basta o parceiro + Conectar ativos acima; a página ligada ao perfil
+  não muda quem aparece no anúncio. Se precisar mesmo trocar a página, faça pelo app do Instagram (Editar
+  perfil → Página) **antes** de mexer em portfólio, e se der erro, espere um dia em vez de insistir.
+  No app, "Conectar ao Facebook" não deixa a conta de anúncios vazia: escolha uma conta do próprio
+  portfólio, nunca uma conta pessoal (ela pode ir para o portfólio sem volta).
 - Depois de liberar, o rascunho continua mostrando o erro antigo: qualquer edição no anúncio (ex.: nome)
   revalida e o erro some.
 - Na página: pixel com PageView, `InitiateCheckout` no clique do botão e as UTMs/`fbclid` da URL copiadas
