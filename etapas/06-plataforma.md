@@ -132,8 +132,12 @@ Teste de compra é do usuário. Você não compra, não paga e não preenche car
      (`vercel project rm`) — isso publica o arquivo: **peça o sim antes**; o modo
      automático bloqueia o deploy sem ele.
   Até 700 KB dá por `base64`, mas custa muito texto: prefira URL.
-- **Pixel da Meta na Ticto só pelo painel** (dez/2026 o MCP não tem campo de pixel): produto → pixels →
-  Facebook, com o ID do pixel. O painel pede login; quem entra é o usuário.
+- **Pixel da Meta na Ticto só pelo painel** (dez/2026 o MCP não tem campo de pixel): TICTOOLS → PIXEL DE
+  RASTREAMENTO → card FACEBOOK → + ADICIONAR → produto + ID do pixel → (opcional, recomendado) "Usar API de
+  Conversões" com o token gerado no Gerenciador de Eventos → eventos → Salvar. O token é segredo: quem cola é o
+  usuário. Passe esse roteiro para ele fazer: pelo agent-desktop o menu lateral do painel só tem ícones sem
+  nome, a linha do produto não é clicável, e endereços adivinhados (`/products/<id>/edit`, `/tictools/pixels`)
+  abrem em branco. Se o pixel tiver lista de domínios permitidos, inclua `ticto.app` e `ticto.io`.
 - **Anexo novo no CDN da Ticto pode dar 403 de fora** (`mozart-cdn.ticto.cloud`)
   por um tempo, enquanto o antigo abre. Não é erro do upload: peça ao usuário para
   abrir a aula logado na área de membros.
