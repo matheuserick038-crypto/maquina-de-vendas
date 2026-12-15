@@ -62,6 +62,16 @@ Não crie campanha por conta própria e não gaste dinheiro: publicar é com o u
   `ads_finalize_upload`; o vídeo processa antes de virar criativo.
 - Anúncio que entrega no Instagram precisa do `instagram_user_id` no criativo, e criativo não muda depois:
   só crie os anúncios quando o Instagram certo estiver ligado.
+- Erro "Ad Account Has No Access To Instagram Account" (1815199): o Instagram aparecer em
+  `ads_get_ig_accounts` não basta. Veja o dono em `ads_get_ad_accounts` (business da conta) e no Gerenciador
+  de Negócios (Contas do Instagram → "Propriedade de"). Se forem portfólios diferentes: no portfólio dono,
+  Instagram → Atribuir parceiro → ID do portfólio da conta → chave Anúncios → Atribuir; depois, no portfólio
+  da conta, Instagram → Conectar ativos → Outros ativos → marcar a conta de anúncios → Adicionar.
+  Pelo agent-desktop, chaves e alguns botões dessas janelas não respondem ou saem "ambíguos": deixe esses
+  cliques para o usuário e faça o resto. Cuidado: `find --name "Adicionar"` também pega a estrela de
+  favoritos do Chrome; procure o botão dentro de `window:<título da janela>`.
+- Depois de liberar, o rascunho continua mostrando o erro antigo: qualquer edição no anúncio (ex.: nome)
+  revalida e o erro some.
 - Na página: pixel com PageView, `InitiateCheckout` no clique do botão e as UTMs/`fbclid` da URL copiadas
   para o link do checkout. Confira no navegador com `?utm_source=teste`.
 
