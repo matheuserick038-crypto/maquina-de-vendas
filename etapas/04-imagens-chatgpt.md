@@ -79,6 +79,23 @@ Se o lote parar:
 - **Imagem demorou mais que a espera:** o ChatGPT às vezes passa de 4 min por
   imagem. Use `--espera 480`; se o lote parou assim, a imagem costuma estar pronta
   na conversa: copie com `--so-copiar` antes de mandar o próximo pedido.
+- **"Qual imagem você prefere?"** (o ChatGPT mostra duas versões lado a lado):
+  o script espera até estourar o tempo, porque nenhuma das duas tem o botão de
+  copiar. Clique em uma delas (`agent-desktop find --window-id <id> --role button
+  --name "A imagem 1 é melhor"`, depois `click <ref>`) e rode `--so-copiar`.
+- **Logo, ícone ou mascote da marca:** descrever em texto não basta. O ChatGPT
+  desenha "de memória" e inventa detalhes diferentes a cada imagem, como estrelas
+  no lugar dos óculos ou um perfil quadrado (dez/2026, merch da barbearia:
+  22 peças aprovadas saíram com o ícone errado). **Antes do primeiro pedido que
+  usa a marca, cole a imagem oficial na conversa** e diga "use exatamente este
+  desenho". O script não anexa arquivo, então cole pela área de transferência:
+  ```powershell
+  Add-Type -AssemblyName System.Windows.Forms, System.Drawing; [System.Windows.Forms.Clipboard]::SetImage([System.Drawing.Image]::FromFile("<icone.png>"))
+  ```
+  Depois rode `agent-desktop focus <ref do campo "Pergunte ao ChatGPT"> --headed`,
+  `agent-desktop press ctrl+v --headed` e mande o pedido com o script, que envia
+  junto o anexo que já está no campo. Recorte o ícone do brand kit e deixe-o grande
+  (600 px ou mais), sem texto em volta.
 
 **Como a cópia funciona com várias imagens na conversa:** cada imagem tem o seu
 botão "Copiar imagem". O script conta os botões antes de enviar, espera aparecer
