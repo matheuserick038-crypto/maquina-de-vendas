@@ -53,6 +53,7 @@ from pathlib import Path
 CAMPO = ["Pergunte ao ChatGPT", "Pergunte alguma coisa", "Ask anything", "Message ChatGPT"]
 ENVIAR = ["Enviar", "Enviar prompt", "Send prompt", "Send"]
 COPIAR = ["Copiar imagem", "Copy image"]
+COPIADO = ["Copiado", "Copied"]  # nome do botao por alguns segundos depois do clique
 
 ESTADO = Path(tempfile.gettempdir()) / "maquina-chatgpt-janela.txt"
 
@@ -245,7 +246,9 @@ def copiar_visivel(janela: str) -> bool:
     alto = next((w.get("bounds", {}).get("height", 1100) for w in janelas_chrome() if w["id"] == janela), 1100)
 
     def ultimo_visivel() -> dict | None:
-        bs = [b for b in nos(ler(janela, posicoes=True), "button", COPIAR)
+        # Conta tambem o botao que acabou de virar "Copiado": sem ele, o "ultimo" seria o da
+        # imagem anterior e a conferencia copiaria a imagem errada (dez/2026).
+        bs = [b for b in nos(ler(janela, posicoes=True), "button", COPIAR + COPIADO)
               if (b.get("bounds") or {}).get("width") and 80 < b["bounds"]["y"] < alto - 60]
         return bs[-1]["bounds"] if bs else None
 
@@ -272,7 +275,7 @@ def copiar_visivel(janela: str) -> bool:
 
 def assinatura_da_copia() -> str | None:
     from PIL import Image, ImageGrab
-    for _ in range(8):
+    for _ in range(20):  # o ChatGPT pode levar alguns segundos para preencher a area de transferencia
         im = ImageGrab.grabclipboard()
         if isinstance(im, Image.Image):
             return hashlib.sha1(im.convert("RGB").tobytes()).hexdigest()
@@ -311,7 +314,7 @@ def gerar(janela: str, pedido: str, destino: Path, nome: str, largura: int, espe
         if copiar_visivel(janela):
             sig = assinatura_da_copia()
             if sig and sig != anterior:
-                time.sleep(2)  # confirma que nao era uma previa: copia de novo e compara
+                time.sleep(6)  # confirma que nao era uma previa: copia de novo e compara (o "Copiado" volta a "Copiar imagem")
                 if copiar_visivel(janela) and assinatura_da_copia() == sig:
                     break
         time.sleep(15)
