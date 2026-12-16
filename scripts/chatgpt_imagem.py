@@ -31,8 +31,9 @@ Pre-requisito: npm install -g agent-desktop --allow-scripts=agent-desktop
 
 Copia com varias imagens na conversa: no Windows os botoes "Copiar imagem"
 ficam identicos e o clique pela acessibilidade e recusado. Ai o script clica
-pela posicao do ULTIMO botao com --headed (o Chrome vem para a frente e o
-mouse se move por um instante). Esse caminho nao foi testado ate nov/2026.
+pela posicao do ULTIMO botao com --headed: o script traz o Chrome para a
+frente so naquele instante (outra janela por cima, como o app do Claude, pegava
+o clique) e devolve a janela que estava na frente. Testado em dez/2026.
 """
 from __future__ import annotations
 
@@ -255,8 +256,18 @@ def copiar_visivel(janela: str) -> bool:
     b2 = ultimo_visivel()
     if not b or not b2 or abs(b["y"] - b2["y"]) > 2 or abs(b["x"] - b2["x"]) > 2:
         return False
+    # O clique e pela posicao na TELA: se outra janela (o app do Claude, por exemplo) estiver por
+    # cima do Chrome, ele cai nela. Traz o Chrome para a frente so neste instante e devolve depois.
+    antes = next((w["id"] for w in (ad("list-windows").get("data") or []) if w.get("is_focused")), None)
+    if antes != janela and not ad("focus-window", "--window-id", janela, "--headed").get("ok"):
+        return False
+    time.sleep(0.8)
     ad("clipboard-clear")
-    return bool(ad("mouse-click", "--headed", "--xy", f"{round(b['x'] + b['width'] / 2)},{round(b['y'] + b['height'] / 2)}").get("ok"))
+    ok = bool(ad("mouse-click", "--headed", "--xy", f"{round(b['x'] + b['width'] / 2)},{round(b['y'] + b['height'] / 2)}").get("ok"))
+    if antes and antes != janela:
+        time.sleep(1.5)  # deixa o ChatGPT gravar a imagem na area de transferencia antes de sair
+        ad("focus-window", "--window-id", antes, "--headed")
+    return ok
 
 
 def assinatura_da_copia() -> str | None:

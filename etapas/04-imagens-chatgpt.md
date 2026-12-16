@@ -76,13 +76,18 @@ Se o lote parar:
 - **"não achei a conversa na aba ativa"**: o usuário trocou de aba. Peça para
   ele voltar à aba do ChatGPT e rode o lote só com as imagens que faltam.
 - **Só a cópia falhou** (a imagem está na conversa): `--so-copiar "<pasta>/img" <nome>`.
+- **Imagem demorou mais que a espera:** o ChatGPT às vezes passa de 4 min por
+  imagem. Use `--espera 480`; se o lote parou assim, a imagem costuma estar pronta
+  na conversa: copie com `--so-copiar` antes de mandar o próximo pedido.
 
 **Como a cópia funciona com várias imagens na conversa:** cada imagem tem o seu
 botão "Copiar imagem". O script conta os botões antes de enviar, espera aparecer
 um a mais e copia o **último**. No Windows, botões idênticos não aceitam clique
 pela acessibilidade; aí o script clica pela posição do último botão com
-`--headed`: o Chrome vem para a frente e o mouse se move por um instante. **Esse
-caminho ainda não foi testado (nov/2026).** Se falhar, a trava do script
+`--headed`: o mouse se move por um instante. Como o clique é pela posição na
+**tela**, o script traz o Chrome para a frente só nesse instante e depois devolve
+a janela que estava na frente (dez/2026: com o app do Claude maximizado por cima,
+o clique caía nele e a cópia falhava). Se falhar, a trava do script
 recusa salvar uma imagem repetida e o lote para; nesse caso, peça ao usuário
 para clicar ele mesmo em "Copiar imagem" na imagem e rode
 `python "SKILL/scripts/preparar_imagens.py" "<pasta>/img" --area-de-transferencia <nome>`.
