@@ -80,6 +80,25 @@ Não crie campanha por conta própria e não gaste dinheiro: publicar é com o u
   portfólio, nunca uma conta pessoal (ela pode ir para o portfólio sem volta).
 - Depois de liberar, o rascunho continua mostrando o erro antigo: qualquer edição no anúncio (ex.: nome)
   revalida e o erro some.
+- **Repaginar uma página do Facebook que já existe** (caso Doce Calor, 17/12/2026: a página "Sindico Digital"
+  virou "Doce Calor"). Página nova não tem histórico; reaproveitar uma parada é mais rápido. Peça o sim do
+  usuário (o nome antigo some, e apagar foto não tem volta) e o OK para o modo `--headed`: os menus do
+  Facebook (foto do perfil, capa, lápis das fotos, categoria) não abrem pela árvore de acessibilidade, só
+  com `mouse-click --headed --xy`. Na janela do Chrome maximizada, a coordenada do screenshot é a da tela.
+  - Nome: `facebook.com/settings/?tab=profile` → Nome → Editar → `set-value` no campo → "Conferir
+    alteração". A Meta pede a **senha da conta**: essa parte é do usuário. Saiu aprovado na hora, mas
+    depois o nome fica travado 60 dias.
+  - Bio, categoria e link: aba Sobre. Em campo de texto, clique no campo e use `set-value` com o ref novo
+    (`type --headed` às vezes não registra). Na categoria, um `type --headed` só com o começo da palavra,
+    depois clique na sugestão: ctrl+a + type embaralha o texto.
+  - Capa ("Editar foto da capa" → Carregar foto) e perfil (clique na foto → Escolher foto do perfil →
+    Carregar foto) abrem a janela "Abrir" do Windows: `set-value` no campo `Nome:` com o caminho completo,
+    `press --headed return`, depois "Salvar alterações" ou "Salvar".
+  - Fotos antigas: aba Fotos → lápis da foto → Excluir foto → Excluir. Troque perfil e capa **antes**:
+    a foto atual não sai. Apagar a foto apaga também o post dela.
+  - Arte de perfil (1080x1080) e capa (1640x624) saem por um script na pasta da página, com as fontes e cores
+    do site (no Doce Calor, `pagina/_src/pagina_facebook.py`). Na capa, o texto fica no meio: o Facebook
+    corta as bordas, e a foto de perfil cobre o canto de baixo à esquerda.
 - Na página: pixel com PageView, `InitiateCheckout` no clique do botão e as UTMs/`fbclid` da URL copiadas
   para o link do checkout. Confira no navegador com `?utm_source=teste`.
 
