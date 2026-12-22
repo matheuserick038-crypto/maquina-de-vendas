@@ -33,6 +33,12 @@ Escada comum no low ticket: produto principal + 2 a 4 bônus com valor riscado
 + order bump barato no checkout (R$ 9,90–19,90). Parcela: o valor exato depende
 das taxas da plataforma; confirme no checkout depois da etapa 6.
 
+### Preço igual em todo lugar
+
+Anúncio, página e checkout mostram o **mesmo** número. Abra o checkout e leia o preço principal (os adicionais
+também aparecem no HTML e enganam). Anúncio que diz um preço e leva a uma página com outro perde a venda e a
+confiança. Se existir um plano mais barato, o anúncio só cita esse preço quando fala desse plano.
+
 ## 3. Avatar
 
 Se o usuário tiver um documento de avatar/pesquisa (ex.: "SEARCH 1"), leia
@@ -61,6 +67,28 @@ Escreva, e mostre ao usuário:
   que justifica um produto novo.
 - **Método:** as fases ou passos do produto, na ordem.
 - **Conquistas:** o que muda no dia a dia, como expectativa, sem promessa clínica.
+
+### Teste do "eu preciso disso"
+
+Regra do usuário (21/12/2026): a pessoa bate o olho e fala "eu preciso disso". Dê 0, 1 ou 2 a cada item:
+
+| Item | 2 pontos quando |
+|---|---|
+| Cena | ela se vê numa situação desta semana, sem explicação |
+| Resultado | dá para dizer em uma frase o que muda, sem promessa de cura ou renda |
+| Rapidez | usa hoje, no celular, em poucos minutos |
+| Conta fácil | o preço se compara com algo que ela já compra sem pensar |
+| Risco baixo | garantia, pagamento único e acesso ditos claramente, e verdadeiros |
+| Motivo para agora | existe uma razão real (viagem, virada do ano, calor), sem prazo inventado |
+
+Menos de 9 em 12: escreva mais duas versões e fique com a melhor. Item com 0 precisa ser corrigido antes de seguir.
+Nota alta não prova venda; só evita gastar com oferta fraca.
+
+### Época do ano
+
+Antes de fechar a promessa, veja o que a pessoa está vivendo nos próximos 15 dias. No fim de ano ela viaja, gasta
+com festa e segura dinheiro: venda o que vai no celular, custa menos que uma pizza e resolve algo da própria
+viagem ou da virada. Prefira adaptar uma oferta que já vendeu a começar outra do zero com prazo curto.
 
 ## 5. Entregável
 

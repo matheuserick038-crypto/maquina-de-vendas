@@ -29,7 +29,7 @@ Conversões é segredo: não peça no chat; vai na variável de ambiente da Verc
 Mostre como lista e marque o que já está feito:
 
 - [ ] Página publicada, abre no celular, sem rolagem lateral
-- [ ] Preço e parcela da página = checkout
+- [ ] Preço e parcela iguais no vídeo, no texto do anúncio, na página e no checkout (abra e leia os quatro)
 - [ ] Botões levam ao checkout certo
 - [ ] Pixel instalado e testado (ou decisão de ficar sem, registrada)
 - [ ] Produto, oferta e checkout criados na plataforma
@@ -48,6 +48,10 @@ Uma sugestão simples, não uma ordem — orçamento e estrutura são decisão d
 - Critério de leitura: custo por compra contra o preço do produto. CTR alto sem
   venda aponta para página ou preço; CTR baixo com venda boa aponta para o gancho
   (nova rodada de criativos no modo Modelagem com ganchos novos).
+
+**Religar campanha antiga:** decida pela venda aprovada na UTMify (ou na plataforma), não pela compra que o Meta
+mostra, que pode vir repetida. Receita menos gasto no período, por campanha. Deu prejuízo ou empatou, não religue
+igual: troque os vídeos ou aumente o valor por cliente antes, e diga isso ao usuário com os números.
 
 Não crie campanha por conta própria e não gaste dinheiro: publicar é com o usuário.
 

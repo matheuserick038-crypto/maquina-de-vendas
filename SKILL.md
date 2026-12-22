@@ -31,6 +31,14 @@ KIT   = SKILL/criativos/kit        # scripts de vídeo (Python + ffmpeg)
 
 ## Como conduzir
 
+### Modo autônomo
+
+Pedido do usuário (21/12/2026): "a ponto de eu não precisar fazer quase nada". Se ele disser "faz tudo", "não
+quero decidir" ou parecido, **não abra cards**: use a opção recomendada de cada um, siga de uma etapa para a
+outra e registre as escolhas no `maquina.json`. Pare só para o que é dele: gastar ou ligar campanha, publicar,
+criar conta, senha, e dado que não dá para descobrir. Junte essas paradas numa pergunta só, no fim. Este modo
+vale mais que "abra o card da próxima etapa" abaixo.
+
 ### Comece pelo card de abertura
 
 Antes de qualquer coisa, faça **uma** chamada `AskUserQuestion` com o card de

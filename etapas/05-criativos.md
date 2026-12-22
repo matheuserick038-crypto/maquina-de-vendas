@@ -20,6 +20,9 @@ quando o criativo nasce dentro da máquina de vendas.
 3. **Legenda:** Variar entre os dois (Recomendado) / Caixa roxa / Palavra amarela.
 4. **Voz:** veja a seção 3.
 
+No modo autônomo (veja `SKILL.md`), pule este card: criativos novos, 4 ideias bem diferentes, legenda variada, voz
+grátis.
+
 ## 2. De onde vem o roteiro
 
 Nada de inventar do zero: o roteiro sai das etapas anteriores.
