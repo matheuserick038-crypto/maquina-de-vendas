@@ -84,6 +84,15 @@ Espanha e Chile (`country=ES` / `country=CL`):
 - **"estabilidade"** puxa estabilidade financeira e emprego.
 - **"elástico"** puxa moda e acessórios. Use `exercícios com elástico`.
 
+## Viagem (testado em 2026-12-26: BR, MX e CL)
+
+- **Funcionam no Brasil:** `roteiro de viagem pdf`, `ebook viagem`, `"acesso imediato" viagem roteiro`,
+  `roteiro dia a dia viagem guia completo`. No Chile e no México, `guia digital viaje`.
+- **Enganam:** `planner de viagem` traz agenda de papel; `planilha viagem` traz app de finanças e frota;
+  `"acceso inmediato" viaje` traz novela e curso de outro tema; `itinerario día a día` traz agência.
+- **Leitura:** guia de um destino só é o que dura no ar; planejador universal ainda estava em teste.
+  Muita oferta de viagem é agência ou pacote (serviço): descarte.
+
 ## Quando a busca vier fraca
 
 - Menos de ~30 resultados: tire uma palavra do nicho e deixe só a frase-âncora
