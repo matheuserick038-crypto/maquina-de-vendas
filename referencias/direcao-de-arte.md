@@ -78,14 +78,16 @@ Regra do usuário (26/12/2026): ele recusou uma página correta, com foto no top
 "está com muita cara de IA" e queria que a pessoa "se sinta dentro da viagem". Vale para toda oferta:
 
 - **Parta de uma cena, não de blocos.** Pergunte "o que a pessoa vive quando isso dá certo?" e faça a página
-  mostrar isso. Em viagem funcionou um filme em primeira pessoa: a rolagem troca vídeos de tela cheia, com
-  legendas curtas, e no fim o produto aparece como a explicação do que ela acabou de ver.
+  mostrar isso. Em viagem, a página é o álbum: fotos grandes dos pontos turísticos na ordem do roteiro, com hora
+  e uma frase, e depois o produto aparece como a explicação do que ela acabou de ver.
+- **Nunca prenda a rolagem.** O usuário achou "muito feia" a versão com a tela fixa trocando de vídeo a cada
+  trecho rolado. A página sobe junto com o dedo; no máximo um deslize leve da foto feito só em CSS.
+- **Mostre o que a pessoa sonha ver.** Prédio e avenida não vendem viagem: use os cartões-postais mais bonitos
+  do lugar. Se o lugar escolhido só tem foto fraca, troque o lugar do exemplo.
 - **Sinais de modelo pronto, evite:** seções iguais de título, texto e cartão; botões em pílula; tabela
   comparativa por hábito; três passos numerados; fundo creme; título enorme em toda seção.
-- **Vídeo real antes de foto parada** quando o produto vende sensação. No Pixabay, descarte os vídeos gerados
-  por IA e confira letreiros e lugares. Se a cena for de outro lugar, avise no rodapé que é ilustrativa.
-- **Leve no celular:** corte 9:16 próprio, 7 s em loop, sem áudio, perto de 1 MB, carregado só quando a cena
-  está perto. Som só se a pessoa tocar no botão. Preço e botão de compra sempre visíveis no topo.
+- **Confira cada foto ou vídeo do Pixabay:** descarte os gerados por IA e veja nas tags se o lugar é mesmo aquele.
+- **Leve no celular:** corte vertical próprio, perto de 100 KB por foto. Preço e botão de compra sempre no topo.
 - **Pixabay limita pedidos:** baixe um por vez, com meio segundo de intervalo. No erro 429, espere o `Retry-After`.
 
 ## 6. O que não varia (técnica)
