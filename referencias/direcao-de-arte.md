@@ -72,13 +72,29 @@ a skill fez (se houver em `~/Documents/Ofertas/*/pagina`). Se a paleta, as
 fontes e o hero forem os mesmos, a direção não foi pensada para este produto:
 volte ao item 1.
 
-## 5. O que não varia (técnica)
+## 5. A página não pode ter cara de IA
+
+Regra do usuário (26/12/2026): ele recusou uma página correta, com foto no topo e blocos alternados, porque
+"está com muita cara de IA" e queria que a pessoa "se sinta dentro da viagem". Vale para toda oferta:
+
+- **Parta de uma cena, não de blocos.** Pergunte "o que a pessoa vive quando isso dá certo?" e faça a página
+  mostrar isso. Em viagem funcionou um filme em primeira pessoa: a rolagem troca vídeos de tela cheia, com
+  legendas curtas, e no fim o produto aparece como a explicação do que ela acabou de ver.
+- **Sinais de modelo pronto, evite:** seções iguais de título, texto e cartão; botões em pílula; tabela
+  comparativa por hábito; três passos numerados; fundo creme; título enorme em toda seção.
+- **Vídeo real antes de foto parada** quando o produto vende sensação. No Pixabay, descarte os vídeos gerados
+  por IA e confira letreiros e lugares. Se a cena for de outro lugar, avise no rodapé que é ilustrativa.
+- **Leve no celular:** corte 9:16 próprio, 7 s em loop, sem áudio, perto de 1 MB, carregado só quando a cena
+  está perto. Som só se a pessoa tocar no botão. Preço e botão de compra sempre visíveis no topo.
+- **Pixabay limita pedidos:** baixe um por vez, com meio segundo de intervalo. No erro 429, espere o `Retry-After`.
+
+## 6. O que não varia (técnica)
 
 Estes pontos valem para qualquer visual, porque são conversão e qualidade:
 - Abre rápido no 4G: imagens JPG/WebP ~1200 px e leves, fontes no máximo 2
   famílias, nada de biblioteca pesada sem motivo.
 - Celular primeiro: sem rolagem lateral, texto de pelo menos 16 px, botão
-  grande que cabe numa linha, botão fixo no rodapé depois do hero.
+  grande que cabe numa linha, botão de compra fixo no topo ou no rodapé.
 - Contraste legível (texto e botões) em toda seção, clara ou escura.
 - Preço numa fonte só no código; checkout é a verdade.
 - Sem rastreamento até a etapa 7.
