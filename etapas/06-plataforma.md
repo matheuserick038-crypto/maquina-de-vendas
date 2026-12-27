@@ -81,6 +81,13 @@ liberado e peça o sim antes. Quem conecta e autoriza é ele.
   - Vitrine: depois de enviar o banner, volte para a lista (seta) e só então
     Publicar. Publicar dentro do formulário diz "sucesso", mas não salva.
   - Espere o aviso verde antes de trocar de página, e recarregue para conferir.
+  - Capas grandes na entrada: Vitrine → Seções → Criar seção → Produtos → Vertical, título no
+    idioma do comprador, e Publicar ali mesmo (voltar antes perde tudo). Depois oculte
+    "Minhas compras", que vira lista repetida. Cada aluno vê só o que comprou.
+  - No banner da vitrine, Publicar ainda mostra "Carregando o arquivo". Espere uns 15 s: sair
+    antes perde a imagem.
+  - Arte com foto de fundo preto: deixe o centro do círculo escuro e a luz só na borda. Com
+    fundo claro atrás, a roupa preta some.
   - Arquivo enviado não pode ser renomeado: use nome limpo, no idioma do comprador.
 - **Pixel da Meta no produto (testado em 26/12/2026).** Ferramentas → Pixel de
   rastreamento → facebook + Instagram, um produto por vez. Marque "Vendas
