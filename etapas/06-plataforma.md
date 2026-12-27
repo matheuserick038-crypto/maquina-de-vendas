@@ -68,6 +68,20 @@ liberado e peça o sim antes. Quem conecta e autoriza é ele.
   fica no painel (a Hotmart tem o Launchpad, ferramenta própria de IA, para
   página e área de membros). Na Hotmart, prepare o material e guie o usuário no
   painel, passo a passo.
+- **Área de membros de eBook pelo navegador (testado em 26/12/2026).** A Hotmart cria
+  a área sozinha com o produto; falta só a aparência, em Área de Membros →
+  Personalizar. Dá para fazer com o Claude no Chrome já logado.
+  - Tamanhos: vitrine 1920x640; login 1920x640 (1920x1080 também serviu); banner do produto 1920x640
+    (até 5 MB); capa vertical 720x1040; capa horizontal 1280x720; logo PNG
+    transparente nas versões escura e clara.
+  - No banner do produto, título fica à esquerda e a capinha cobre a faixa de 60% a
+    77% da largura. Ponha a pessoa da foto depois de 80%, sem texto na arte.
+  - Banner do produto: o envio abre a janela "Processando imagem". Espere uns 10 s até ela
+    fechar sozinha; clicar em Publicar antes cancela sem avisar.
+  - Vitrine: depois de enviar o banner, volte para a lista (seta) e só então
+    Publicar. Publicar dentro do formulário diz "sucesso", mas não salva.
+  - Espere o aviso verde antes de trocar de página, e recarregue para conferir.
+  - Arquivo enviado não pode ser renomeado: use nome limpo, no idioma do comprador.
 - Há servidores MCP de terceiros para a API da Hotmart. Não instale nenhum sem o
   usuário pedir: eles recebem credenciais com acesso amplo à conta.
 
