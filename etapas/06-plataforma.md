@@ -86,6 +86,9 @@ liberado e peça o sim antes. Quem conecta e autoriza é ele.
     "Minhas compras", que vira lista repetida. Cada aluno vê só o que comprou.
   - No banner da vitrine, Publicar ainda mostra "Carregando o arquivo". Espere uns 15 s: sair
     antes perde a imagem.
+  - No celular a Hotmart corta uns 90 px de cada lado do banner da vitrine: comece o texto a
+    180 px da borda. A página pública demora alguns minutos para trocar a imagem; o painel
+    recarregado mostra se salvou.
   - Arte com foto de fundo preto: deixe o centro do círculo escuro e a luz só na borda. Com
     fundo claro atrás, a roupa preta some.
   - Arquivo enviado não pode ser renomeado: use nome limpo, no idioma do comprador.
