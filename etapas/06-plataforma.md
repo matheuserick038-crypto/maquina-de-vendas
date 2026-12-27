@@ -89,8 +89,12 @@ liberado e peça o sim antes. Quem conecta e autoriza é ele.
   - No celular a Hotmart corta uns 90 px de cada lado do banner da vitrine: comece o texto a
     180 px da borda. A página pública demora alguns minutos para trocar a imagem; o painel
     recarregado mostra se salvou.
-  - Arte com foto de fundo preto: deixe o centro do círculo escuro e a luz só na borda. Com
-    fundo claro atrás, a roupa preta some.
+  - **A foto mostra o que o produto ensina.** Produto de mobilidade pede alongamento, rotação e
+    equilíbrio, nunca halter ou barra: o usuário reprovou capas com peso porque não tinham a ver
+    com o produto (27/12/2026). Use uma pose diferente em cada plano.
+  - Foto de fundo preto: recorte a pessoa (rembg + isnet, o `recortar.py` da skill editar-criativo)
+    e ponha na frente de um círculo claro. Clareie a cópia que vai para o recorte (gama 0,45), senão
+    a roupa preta se perde no fundo. Sem recorte, deixe o centro do círculo escuro.
   - Arquivo enviado não pode ser renomeado: use nome limpo, no idioma do comprador.
 - **Pixel da Meta no produto (testado em 26/12/2026).** Ferramentas → Pixel de
   rastreamento → facebook + Instagram, um produto por vez. Marque "Vendas
