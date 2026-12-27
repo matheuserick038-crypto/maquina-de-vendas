@@ -82,6 +82,14 @@ liberado e peça o sim antes. Quem conecta e autoriza é ele.
     Publicar. Publicar dentro do formulário diz "sucesso", mas não salva.
   - Espere o aviso verde antes de trocar de página, e recarregue para conferir.
   - Arquivo enviado não pode ser renomeado: use nome limpo, no idioma do comprador.
+- **Pixel da Meta no produto (testado em 26/12/2026).** Ferramentas → Pixel de
+  rastreamento → facebook + Instagram, um produto por vez. Marque "Vendas
+  realizadas" e "Visitas na Página de pagamento", com envio via WEB.
+  - "Diferenciar pagamento imediato e não imediato" só salva com a API de Conversão, que
+    pede token: o usuário gera e cola. É a melhor opção quando há boleto ou OXXO.
+  - Sem token, use "Apenas pagamentos imediatos", para boleto não pago não contar como
+    venda. Avise que boleto pago depois não aparece na Meta.
+  - Teste abrindo o checkout em Chrome limpo: o bloqueador de anúncios esconde o pixel.
 - Há servidores MCP de terceiros para a API da Hotmart. Não instale nenhum sem o
   usuário pedir: eles recebem credenciais com acesso amplo à conta.
 
