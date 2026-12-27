@@ -174,6 +174,12 @@ Teste de compra é do usuário. Você não compra, não paga e não preenche car
   usuário. Passe esse roteiro para ele fazer: pelo agent-desktop o menu lateral do painel só tem ícones sem
   nome, a linha do produto não é clicável, e endereços adivinhados (`/products/<id>/edit`, `/tictools/pixels`)
   abrem em branco. Se o pixel tiver lista de domínios permitidos, inclua `ticto.app` e `ticto.io`.
+- **O MCP não cria área de membros (portal), só edita** (dez/2026). Peça logo no começo para o usuário criar o
+  portal vazio no painel, só com nome, descrição e subdomínio: dá para fazer pelo celular. Curso só aceita oferta
+  com portal vinculado e turma, então sem isso o checkout também para. Enquanto espera, crie pelo MCP
+  produtos (`is_active: false`), conteúdos, módulos, aulas e arquivos.
+- **A Ticto pede a página pública** (`sales_page_url`) para criar o produto. Publique antes, com `noindex` e o botão
+  de compra sem link.
 - **Anexo novo no CDN da Ticto pode dar 403 de fora** (`mozart-cdn.ticto.cloud`)
   por um tempo, enquanto o antigo abre. Não é erro do upload: peça ao usuário para
   abrir a aula logado na área de membros.

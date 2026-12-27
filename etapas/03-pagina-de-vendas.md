@@ -115,3 +115,9 @@ Abra o endereço publicado e repita as checagens do passo 5 lá. Grave a URL e a
 direção escolhida em `maquina.json` (`pagina.url`, `pagina.direcao`).
 
 Não faça commit nem push sem o usuário pedir.
+
+## Não entregue o produto na página
+
+Regra do usuário (27/12/2026): a página não pode mostrar quase tudo que vem dentro, porque a pessoa já leva o
+conteúdo sem comprar. Use miniaturas pequenas com a parte de baixo desfocada **na própria imagem** (não por CSS) e uma única
+amostra parcial. Nada de abrir a folha inteira, gabarito ou bônus completo, e não publique esses arquivos junto.
