@@ -190,6 +190,15 @@ Teste de compra é do usuário. Você não compra, não paga e não preenche car
   por um tempo, enquanto o antigo abre. Não é erro do upload: peça ao usuário para
   abrir a aula logado na área de membros.
 
+- **Nome e descrição travam depois da aprovação** (28/12/2026): a API só aceita mudar em rascunho ou correção
+  pendente, e a aprovação sai em minutos. Feche o tamanho do produto (temas, séries, quantidade) **antes** de
+  criar; no nome do produto não ponha número nem série que possa crescer. Capa, checkout, bumps e aulas mudam.
+- **Trocar anexo de aula:** em `update_member_lesson`, a chave nova vai em `contents.url` com `type: "s3"`.
+  Mandar em `contents.media_key` responde sucesso e mantém o arquivo antigo: confira se a `url` devolvida mudou.
+- **Limite de ritmo:** até umas 7 gravações seguidas; depois vem `retry_after` e nada é gravado. Repita só as negadas.
+- **Produto cresceu?** Refaça também capas, banners, selos dos bumps, textos das aulas, descrição do portal e a
+  fala dos vídeos: a quantidade antiga costuma ficar escondida neles.
+
 ### Imagem com link (PDF clicável para entregar no bump)
 
 Para um arquivo onde tocar na imagem abre uma ferramenta/página:
