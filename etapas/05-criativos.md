@@ -34,6 +34,14 @@ Nada de inventar do zero: o roteiro sai das etapas anteriores.
   ("gancho e formato dos criativos"), modelados, nunca copiados.
 - **Objeções do FAQ** viram criativos no formato "pergunta frequente".
 
+**Abra o produto antes de escrever.** Confira no próprio arquivo entregue ao comprador cada
+promessa que vai para o roteiro (fases, séries, "sem equipamento", número de vídeos). Página e capa
+também erram: num guia já à venda, as duas prometiam séries definidas que o PDF não trazia. O que não
+estiver no produto sai do roteiro e precisa ser corrigido na página, senão vira reembolso.
+
+**Preço na faixa.** Se o preço ajuda a vender, ponha na faixa fixa desde o primeiro quadro: a maioria
+sai antes de ouvir o preço no fim da fala.
+
 Varie os ângulos no lote (dor, curiosidade, teste, lista, objeção, preço,
 demonstração). Nunca invente depoimento, cliente ou resultado.
 
