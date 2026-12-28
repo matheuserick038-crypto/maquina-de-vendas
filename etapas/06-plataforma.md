@@ -178,6 +178,12 @@ Teste de compra é do usuário. Você não compra, não paga e não preenche car
   portal vazio no painel, só com nome, descrição e subdomínio: dá para fazer pelo celular. Curso só aceita oferta
   com portal vinculado e turma, então sem isso o checkout também para. Enquanto espera, crie pelo MCP
   produtos (`is_active: false`), conteúdos, módulos, aulas e arquivos.
+  Com o Chrome do usuário já logado, dá para criar por ele: `/members-area/portals` pode travar em "ticto";
+  clique no ícone Área de Membros do menu → Criar Portal. Troque os limites de comentário (vêm 0 e 1000, fora da
+  regra: use 30 e 500). Arte e cor entram depois, por `update_member_portal`.
+- **`create_offer_advanced` na cobrança única** (dez/2026): `currency_id: 1` (não "BRL"), mande
+  `allow_bank_slip_installments: false` e não mande `is_subscription`. Teste uma oferta antes de criar as outras.
+  A oferta nasce com `transfer_fixed_fee_to_buyer: true`: confira o total no checkout contra o preço do anúncio.
 - **A Ticto pede a página pública** (`sales_page_url`) para criar o produto. Publique antes, com `noindex` e o botão
   de compra sem link.
 - **Anexo novo no CDN da Ticto pode dar 403 de fora** (`mozart-cdn.ticto.cloud`)
